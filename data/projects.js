@@ -252,7 +252,6 @@ FFmpeg 기반 저지연 HLS 변환 프록시와 적응형 수집(Adaptive Collec
     },
     url: 'https://pyw31337.github.io/pick/',
     githubUrl: 'https://github.com/pyw31337/pick',
-    secondaryRepoUrl: 'https://github.com/pyw31337/source-lens',
     screenshot: 'assets/screenshots/pick.png',
     iconPath: 'assets/icons/framed/pick.png',
     featured: false

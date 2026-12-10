@@ -46,7 +46,7 @@ const links = p => `
   <div class="plinks">
     ${p.url ? `<a class="btn btn--accent btn--sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">서비스 보기 <span lang="en">/ Visit</span> ↗</a>` : ''}
     ${p.githubUrl ? `<a class="btn btn--ghost btn--sm" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ''}
-    ${!p.url && !p.githubUrl ? `<span class="archived-note">서비스 종료 · 링크 없음 <span lang="en">/ Archived</span></span>` : ''}
+    ${!p.url && !p.githubUrl ? `<span class="archived-note">서비스 종료 · 링크 없음 — 운영이 끝난 프로젝트입니다. 비슷한 프로젝트는 목록에서 찾아보세요. <span lang="en">/ Archived</span></span>` : ''}
   </div>`;
 const head = p => `
   <p class="ptag"><span class="ptag__dot"></span>${esc(p.categoryLabel || '')}${p.stats ? ` · ${esc(p.stats)}` : ''}</p>

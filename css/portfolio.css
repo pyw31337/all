@@ -60,10 +60,11 @@ small{display:block}
 .hero__title .kw--1{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 .hero__en{margin:28px 0 0;font-size:clamp(15px,1.5vw,20px);color:#5a5f68;max-width:44ch}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.hero__first{margin:18px 0 0;font-size:14px;color:#5a5f68;max-width:52ch}
 .hero__cta .btn--ghost{color:#14161a}.hero .btn--light{background:#14161a;color:#fff}.hero .btn--light:hover{box-shadow:0 12px 30px -12px rgba(20,22,26,.5)}
 [data-hero]{opacity:0;transform:translateY(28px)}
 .is-ready [data-hero]{animation:up 1.1s var(--ease) forwards}
-.is-ready .hero__title[data-hero]{animation-delay:.25s}.is-ready .hero__en{animation-delay:.5s}.is-ready .hero__cta{animation-delay:.7s}
+.is-ready .hero__title[data-hero]{animation-delay:.25s}.is-ready .hero__en{animation-delay:.5s}.is-ready .hero__cta{animation-delay:.7s}.is-ready .hero__first{animation-delay:.85s}
 @keyframes up{to{opacity:1;transform:none}}
 .hero__scroll{position:absolute;right:var(--pad);bottom:40px;width:26px;height:42px;border:1.5px solid rgba(20,22,26,.35);border-radius:14px}
 .hero__scroll span{position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#14161a;animation:wheel 2s infinite}
@@ -235,7 +236,7 @@ h3 em{font-style:normal;font-weight:500;color:var(--ink3);font-size:.5em;letter-
 
 [data-theme=dark] .hero__scrim{background:linear-gradient(90deg,rgba(11,13,18,.92) 0%,rgba(11,13,18,.75) 36%,rgba(11,13,18,.15) 70%,transparent),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
 [data-theme=dark] .hero{color:#f1f2f4}[data-theme=dark] .hero__title .pt{font-weight:300;color:#2A2F38;font-size:.74em;letter-spacing:-.03em}[data-theme=dark] .hero__en{color:#aab0ba}
-[data-theme=dark] .hero__title .kw--1{color:#fff;-webkit-text-fill-color:#fff}[data-theme=dark] .hero__cta .btn--ghost{color:#fff}[data-theme=dark] .hero .btn--light{background:#fff;color:#111}
+[data-theme=dark] .hero__title .kw--1{color:#fff;-webkit-text-fill-color:#fff}[data-theme=dark] .hero__cta .btn--ghost{color:#fff}[data-theme=dark] .hero__first{color:#aab0ba}[data-theme=dark] .hero .btn--light{background:#fff;color:#111}
 [data-theme=dark] .nav{color:#f1f2f4}[data-theme=dark] .nav .btn--pill,[data-theme=dark] .nav .icon-btn{background:rgba(20,22,26,.6);color:#fff}
 [data-theme=dark] .onto{background:var(--card)}
 @media (max-width:767px){.hero{align-items:flex-end}.hero__scrim{background:linear-gradient(180deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.55) 38%,rgba(255,255,255,.94) 62%,var(--bg) 100%)}

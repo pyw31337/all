@@ -73,6 +73,7 @@
 
   <main id="main">
     <!-- HERO -->
+    <!-- TODO(데이터 갱신 배너): data/projects.js에 updated_at 같은 기준일 필드가 없어 갱신 시각을 표시하지 않음. 기준일 필드를 추가하면 이 자리에 "목록 마지막 갱신 …" 배너를 표시할 것. 날짜를 하드코딩하지 말 것. -->
     <section class="hero" id="top">
       <canvas id="hero-stage" class="hero__stage" aria-hidden="true"></canvas>
       <noscript><picture class="hero__media hero__poster" aria-hidden="true"><source media="(max-width: 767px)" srcset="assets/hero-v7-mobile.webp" type="image/webp"><source srcset="assets/hero-v7.webp" type="image/webp"><img src="assets/hero-v7.png" alt="" width="1440" height="900"></picture></noscript>
@@ -89,6 +90,7 @@
           <a class="btn btn--light" href="#work">프로젝트 보기 <span lang="en">/ Works</span></a>
           <a class="btn btn--ghost" href="#profile">프로필 보기 <span lang="en">/ Profile</span></a>
         </div>
+        <p class="hero__first" data-hero>아래 목록에서 관심 있는 프로젝트를 골라 바로 열어보세요 — 서비스 보기 → 사이트, GitHub → 저장소.</p>
       </div>
       <a class="hero__scroll" href="#stats" aria-label="아래로 스크롤"><span></span></a>
     </section>

@@ -621,3 +621,98 @@ mark.hlm{color:var(--ink)}
 @media (max-width:980px){.caps ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.caps ul{grid-template-columns:1fr}}
 [data-theme=dark] .pf__role b{color:#0b0d12}
+
+/* ==========================================================================
+   all — 320px P1/P2 수정 준비 (APPEND-ONLY FRAGMENT)
+   ⚠ 원본 portfolio.css 전체가 아닙니다. 아래 블록은 review-all.md 인용 규칙을
+   근거로 만든 추가 규칙만 담고 있습니다. 원본을 교체하지 말고 말미에 추가하세요.
+   실제 320px 렌더링 검증은 하지 않았습니다. 내용 폭 전제: 280px
+   (--pad: clamp(20px,5vw,64px) → 320px에서 20px).
+   재대조: 2026-12-11 18:22 KST, 현재 main 597bb0e9f75c — 값 전부 확인,
+   행 번호만 정정(NOTES.md 재대조 절 참조).
+   ========================================================================== */
+
+/* AL-P1-1 [P1] 포스터 칩 .film 높이 약 31px → 44px
+   근거: .film { font-size: 12.5px; padding: 5px 10px } (L447).
+   줄높이 약 1.7 기준 높이 ≈ 12.5×1.7+10 ≈ 31px로 44px 미달.
+   수정 후: 패딩을 늘려 높이 44px로. font-size는 12.5px 유지해 보이는
+   칩 크기는 그대로 둡니다. 계산: 44 - 12.5×1.7(약 21px) = 패딩 합 23px →
+   상하 약 11~12px. */
+.film {
+  padding: 11px 10px;
+  min-height: 44px;
+}
+
+/* AL-P2-2 [P2] 포스터 시트 하단 safe-area 없음
+   근거: ≤640px .film__tip { position: fixed; bottom: 16px; } (L460-463),
+   env(safe-area-inset-bottom) 없음.
+   수정 후: bottom: max(16px, env(safe-area-inset-bottom)) — 홈 인디케이터와
+   맞닿지 않게 합니다. 320px 폭 계산은 그대로: min(180px, 288px) = 180px. */
+@media (max-width: 640px) {
+  .film__tip {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* AL-P2-3 [P2] 시트에 닫기 수단 표시 없음 — 닫기 버튼 + 안내
+   근거: 닫는 법이 바깥 탭(JS document 클릭 닫기, portfolio.js L232)뿐.
+   (팁은 바깥 탭(L232)·Esc(L233)로도 닫힌다 — 원본 대조 정정.)
+   아래 CSS는 닫기 버튼(.film__tip-close)이 있을 때의 스타일입니다.
+   버튼 마크업 추가는 js/portfolio.js fragment 참조 — 원본 구조는 대조 완료
+   (portfolio.js L226-232 토글 처리, .film__tip은 .film의 자식 span,
+   index.html L157에서 확인). */
+.film__tip-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.film__tip-hint {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* AL-P2-7 [P2] 테마 토글·버튼 44px 미달
+   근거: .icon-btn 40×40px (L30), .btn--pill 높이 약 40px (L28),
+   .btn--sm 높이 약 42px (L29). 기본 .btn 약 43~45px(패딩 14px + 15px/1행 + 테두리).
+   수정 후: 모두 44px 이상으로. 보이는 크기는 최대한 유지합니다.
+   ※ .nav__burger는 .icon-btn이라(index.html L58) 이 규칙으로 44px이 된다. */
+.icon-btn {
+  width: 44px;
+  height: 44px;
+}
+.btn--pill {
+  padding: 12px 18px;
+  min-height: 44px;
+}
+.btn--sm {
+  padding: 12px 18px;
+  min-height: 44px;
+}
+
+/* AL-P2-5 [P2] 하이라이트 2열 협소 → ≤520px 1열
+   근거: @media (max-width: 520px) { .highlights { grid-template-columns: 1fr 1fr } } (L226-229).
+   320px 계산: 카드당 약 134px, .hl padding 24px 20px(L147)라 내용 폭 약 94px로
+   "10년 근속" 같은 라벨이 과하게 줄바꿈됨.
+   수정 후: 1열 → 카드 폭 280px, 내용 폭 약 240px. */
+@media (max-width: 520px) {
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 공통 P2 패턴: 10~11.5px 폰트 최소 12px로
+   대상: .film__tip small 9.5px (L453). 단, 툴팁 폭 180px(≤640px 시트) 안에서
+   12px로 올리면 줄바꿈이 늘어날 수 있어 라이브에서 툴팁 높이를 확인하세요. */
+.film__tip small {
+  font-size: 12px;
+}

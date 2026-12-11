@@ -228,7 +228,57 @@ document.documentElement.classList.add('is-ready');
   const films = [...document.querySelectorAll('.film')];
   if (!films.length) return;
   const close = (except) => films.forEach((f) => f !== except && f.classList.remove('is-open'));
-  films.forEach((f) => f.addEventListener('click', (e) => { e.stopPropagation(); const o = !f.classList.contains('is-open'); close(f); f.classList.toggle('is-open', o); }));
+  films.forEach((f) => f.addEventListener('click', (e) => { e.stopPropagation(); const o = !f.classList.contains('is-open'); close(f); f.classList.toggle('is-open', o); if (o) ensureFilmTipClose(f.querySelector('.film__tip'), () => f.classList.remove('is-open')); }));
   document.addEventListener('click', () => close());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 })();
+ /* ==========================================================================
+   all — 320px P1/P2 수정 (JS)
+   아래는 현재 main 대조(2026-12-11, main 597bb0e9f75c)를 근거로 만든 추가 로직입니다.
+   ========================================================================== */
+
+/* AL-P2-3 [P2] 포스터 시트 닫기 버튼 + 닫기 안내
+   기존 닫기 수단: 바깥 탭(document 클릭 닫기, portfolio.js L232)·Esc(L233).
+   터치 사용자가 닫는 법을 알기 어려우므로 시트 안에 닫기(×) 버튼을 추가합니다.
+   아래 함수는 툴팁이 열릴 때 호출해, 시트 안에 닫기 버튼이 없으면 만들고,
+   안내 문구가 없으면 추가합니다.
+   원본 구조 확인됨: .film__tip은 .film 버튼의 자식 span
+   (index.html L157, role="tooltip", img 120×178 + small 출처 표기).
+   닫기 버튼의 stopPropagation이 .film 클릭 토글(L231)과 document 닫기(L232)를
+   모두 막아, ×를 눌러도 토글이 다시 열리지 않는다. */
+function ensureFilmTipClose(tipEl, closeTip) {
+  if (!tipEl || typeof closeTip !== 'function') return;
+  if (!tipEl.querySelector('.film__tip-close')) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'film__tip-close';
+    btn.setAttribute('aria-label', '닫기');
+    btn.textContent = '×';
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeTip();
+    });
+    tipEl.appendChild(btn);
+  }
+  if (!tipEl.querySelector('.film__tip-hint')) {
+    var hint = document.createElement('p');
+    hint.className = 'film__tip-hint';
+    hint.textContent = '바깥을 눌러 닫기';
+    tipEl.appendChild(hint);
+  }
+}
+
+/* 연결: films.forEach 클릭 핸들러(L231) 안에서 토글 직후에 호출한다.
+   if (o) ensureFilmTipClose(f.querySelector('.film__tip'),
+     () => f.classList.remove('is-open')); */
+
+/* AL-P2-6 / AL-P2-4 [P2] 미준비 항목 — 이 파일에 수정안을 넣지 않았습니다.
+   - 온톨로지 그래프 라벨 겹침 가능: JS 캔버스 노드 반지름 26px(portfolio.js L81)·
+     라벨 13px(L127) 고정, 320px에서 노드 간격 약 84px로 계산돼 라벨이 닿을
+     수 있으나 실제 겹침은 렌더링 미확인. NOTES.md의 "라이브 320px 실측 필요" 참조.
+   - 히어로 CTA 첫 화면 아래로 밀릴 가능: ≤767px
+     .hero__inner{padding-top:calc(96px + 81vw)} (portfolio.css L604) →
+     320px에서 약 355px. .hero min-height:100svh(L50). 기기 높이 의존이라
+     실측 없이는 계수 조정이 위험합니다. NOTES.md 참조.
+     참고: ≤520px에서 .hero__cta .btn은 이미 width:100%다(L232 부근). */
+

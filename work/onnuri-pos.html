@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>온누리 안드로이드 POS — 케이스 스터디 · 박영우</title>
+  <meta name="description" content="온누리약국 가맹 약국 약사가 투약대에서 쓰는 안드로이드 POS의 UX/UI를 단독으로 설계한 케이스 스터디. 문제 정의부터 배포까지의 과정과 역할.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="온누리 안드로이드 POS — 케이스 스터디 · 박영우">
+  <meta property="og:description" content="약국 투약대의 네 가지 부담을 한 화면에서. 약사용 화면과 고객용 화면을 하나의 흐름으로 설계했습니다.">
+  <meta property="og:image" content="https://pyw31337.github.io/all/assets/work/onnuri/pos-main.webp">
+  <meta name="theme-color" content="#ffffff">
+  <script>(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--bg:#fff;--bg2:#f7f8fa;--card:#fff;--ink:#111418;--ink2:#3a3f48;--ink3:#5B6270;--en:#A3A9B4;--line:#E4E7EC;--brand:#1F3A8A;--brand-50:#EEF2FB;--hl:#FF8A1F;--r:22px;--maxw:1120px;--pad:clamp(20px,5vw,56px)}
+    [data-theme=dark]{--bg:#0b0d12;--bg2:#11141b;--card:#131721;--ink:#f1f2f4;--ink2:#b5bac4;--ink3:#9DA3AE;--en:#6B7280;--line:rgba(255,255,255,.09);--brand:#8FA4E8;--brand-50:#161C2E}
+    *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+    img{max-width:100%;height:auto;display:block}a{color:inherit}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+    .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+    .top a{text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+    .top small{color:var(--en);font-weight:500}
+    .eyebrow{margin:0 0 14px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+    .hero{padding:clamp(56px,8vw,110px) 0 clamp(36px,5vw,60px)}
+    h1{margin:0;font-size:clamp(30px,4.6vw,58px);line-height:1.22;letter-spacing:-.045em;font-weight:800}
+    h1 mark,h2 mark{background:linear-gradient(transparent 60%,rgba(255,138,31,.32) 0);color:inherit}
+    .lead{margin:20px 0 0;font-size:clamp(16px,1.5vw,19px);color:var(--ink2);max-width:46em}
+    .meta{margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .meta div{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+    .meta dt{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.04em}
+    .meta dd{margin:4px 0 0;font-size:15px;font-weight:600;line-height:1.5}
+    .meta dd small{display:block;font-size:12.5px;color:var(--ink3);font-weight:500;margin-top:2px}
+    .meta .key{background:#1F3A8A;border-color:transparent;color:#fff}.meta .key dt{color:#C3CFF5}.meta .key dd small{color:#D5DDF5}
+    .shot{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 30px 60px -34px rgba(16,24,40,.35)}
+    .shot figcaption{padding:12px 16px;font-size:13px;color:var(--ink3);background:var(--card);border-top:1px solid var(--line)}
+    section{padding:clamp(56px,8vw,100px) 0}
+    section+section{border-top:1px solid var(--line)}
+    h2{margin:0 0 10px;font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;line-height:1.3;font-weight:800}
+    .sub{margin:0 0 34px;color:var(--ink3)}
+    .pains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .pains li{padding:22px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+    .pains b{display:block;font-size:17px;margin-bottom:4px}.pains span{color:var(--ink2);font-size:15px}
+    .pains i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:800;margin-bottom:10px}
+    .quote{margin:26px 0 0;padding:18px 22px;border-left:3px solid var(--hl);background:var(--bg2);border-radius:0 14px 14px 0;color:var(--ink2)}
+    .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+    .steps li{position:relative;padding:22px 22px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);counter-increment:s}
+    .steps li::before{content:counter(s,decimal-leading-zero);font-size:12px;font-weight:800;color:var(--hl);letter-spacing:.08em}
+    .steps b{display:block;font-size:17px;margin:6px 0 4px}.steps span{font-size:14.5px;color:var(--ink2)}
+    .dec{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:clamp(36px,5vw,60px)}
+    .dec:first-of-type{margin-top:0}
+    .dec.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.dec.rev .shot{order:2}
+    .dec h3{margin:0 0 8px;font-size:clamp(19px,2vw,24px);letter-spacing:-.03em;line-height:1.4}
+    .dec p{margin:0;color:var(--ink2);font-size:15.5px}
+    .dec .tag{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-50);padding:3px 10px;border-radius:99px}
+    .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .rounds{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}
+    .rounds li{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink2)}
+    .rounds li b{color:var(--brand);margin-right:6px}
+    .role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .role div{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+    .role h3{margin:0 0 10px;font-size:16px}.role ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}.role li+li{margin-top:4px}
+    .note{font-size:12.5px;color:var(--ink3);margin-top:28px}
+    .back{display:inline-flex;margin-top:40px;padding:12px 20px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px}
+    footer{padding:40px 0 60px;color:var(--ink3);font-size:13px}
+    @media (max-width:860px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dec,.dec.rev{grid-template-columns:1fr}.dec.rev .shot{order:0}}
+    @media (max-width:560px){.meta,.pains,.steps,.pair,.role{grid-template-columns:1fr}.trio{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a href="../#highlights">← 포트폴리오 <small>/ Portfolio</small></a>
+    <a href="../#profile">박영우</a>
+  </div></header>
+
+  <main>
+    <div class="wrap hero">
+      <p class="eyebrow">Case Study · 크레소티 · 2025–2026</p>
+      <h1>약국 투약대의 네 가지 부담을<br><mark>한 화면에서</mark></h1>
+      <p class="lead">온누리약국 가맹 약국에서 약사가 고객을 응대하며 쓰는 안드로이드 올인원 POS입니다. 약사용 화면과 고객용 화면을 하나의 결제 흐름으로 설계했고, 실제 온누리 약국 POS로 제작되어 배포되었습니다.</p>
+      <dl class="meta">
+        <div class="key"><dt>역할</dt><dd>UX/UI 디자인 단독<small>문제 파악·시안 제안·화면 설계·디자인 검수</small></dd></div>
+        <div class="key"><dt>기여도</dt><dd>디자인 100%<small>약사용·고객용 화면, 아이콘, 브로슈어</small></dd></div>
+        <div><dt>기간</dt><dd>2025.06 – 2026.09<small>디자인 15차 · 영업 브로슈어 2026.11</small></dd></div>
+        <div><dt>범위</dt><dd>약사용 화면 · 고객용 화면<small>1280×800 터치 · 800×480 보조 디스플레이</small></dd></div>
+        <div><dt>협업</dt><dd>온누리 담당자 · 사내 기획·개발</dd></div>
+        <div><dt>결과</dt><dd>온누리 약국 POS로 제작·배포</dd></div>
+      </dl>
+    </div>
+    <div class="wrap">
+      <figure class="shot"><img src="../assets/work/onnuri/pos-main.webp" width="1280" height="800" alt="온누리 POS 메인 판매 화면. 왼쪽에 판매 목록, 오른쪽에 처방조제 목록, 하단에 조제·일반·할인과 총 결제금액, 결제 버튼이 있다."><figcaption>메인 판매 화면 — 판매 목록, 처방조제, 결제가 한 화면에</figcaption></figure>
+    </div>
+
+    <section><div class="wrap">
+      <p class="eyebrow">01 · Problem</p>
+      <h2>사용성은 낮고, 온누리다움은 보이지 않았습니다</h2>
+      <p class="sub">온누리 담당자들과의 미팅에서 기존 POS의 문제를 직접 듣고 정리했습니다.</p>
+      <ul class="pains">
+        <li><i>1</i><b>처방 수납과 일반 판매의 분리</b><span>처방 프로그램을 보고 POS에 다시 입력하는 이중 작업</span></li>
+        <li><i>2</i><b>혼잡 시간대의 수납 대기</b><span>한 분의 결제가 끝나야 다음 고객을 응대할 수 있는 구조</span></li>
+        <li><i>3</i><b>기록되지 않는 고객 정보</b><span>구매 이력과 상담 메모가 남지 않는 문제</span></li>
+        <li><i>4</i><b>수작업에 의존하는 마감 정산</b><span>당일 매출과 결제수단별 합계를 따로 맞추는 시간</span></li>
+      </ul>
+      <p class="quote">여기에 더해, 기존 POS는 온누리 브랜드가 잘 드러나지 않아 가맹 약국의 만족도가 낮다는 의견이 있었습니다. 목표는 <b>쓰기 쉬운 화면</b>과 <b>온누리다운 화면</b>을 동시에 만드는 것이었습니다.</p>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">02 · Process</p>
+      <h2>문제 파악부터 배포까지</h2>
+      <p class="sub">한 번에 완성하지 않고, 15차에 걸쳐 화면을 넓혀 가며 다듬었습니다.</p>
+      <ol class="steps">
+        <li><b>문제 파악</b><span>온누리 담당자 미팅으로 현장의 불편과 브랜드 요구를 정리</span></li>
+        <li><b>시안 탐색</b><span>온누리 로고 컬러를 축으로 서로 다른 방향의 시안을 제안</span></li>
+        <li><b>구조 설계</b><span>판매·처방·단축키·고객·판매내역을 한 화면 구조로</span></li>
+        <li><b>화면 확장</b><span>판매관리부터 경영정보, 결제 실패, 원격지원까지 15차</span></li>
+        <li><b>디자인 검수</b><span>개발 결과물을 시안·디자인 시스템과 대조해 수정 요청</span></li>
+        <li><b>배포와 확산</b><span>실제 POS로 배포, 가맹 영업용 브로슈어까지 제작</span></li>
+      </ol>
+      <ul class="rounds" aria-label="디자인 차수별 범위">
+        <li><b>1차</b>메인 시안 3종</li><li><b>2–4차</b>판매관리·팝업</li><li><b>5차</b>경영정보·월간매출</li><li><b>6차</b>계정·현금영수증·정산영수증</li><li><b>7–9차</b>페이 결제·결제 실패</li><li><b>10차</b>정산·계정 아이콘</li><li><b>11차</b>앱 아이콘·대기화면</li><li><b>12차</b>판매가 자동 입력</li><li><b>13차</b>원격지원</li><li><b>14차</b>판매내역</li><li><b>15차</b>상품목록</li>
+      </ul>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">03 · Design decisions</p>
+      <h2>왜 이렇게 설계했는가</h2>
+      <p class="sub">요소마다 현장의 이유가 있습니다.</p>
+
+      <div class="dec">
+        <figure class="shot"><img src="../assets/work/onnuri/pos-explore.webp" width="1280" height="800" loading="lazy" alt="1차 탐색 시안. 보라와 분홍 그라디언트 배경에 왼쪽 세로 내비게이션을 둔 다른 방향의 POS 화면."><figcaption>1차 탐색 시안 중 하나 — 다른 방향을 함께 비교</figcaption></figure>
+        <div><span class="tag">아이덴티티</span><h3>온누리 블루를 축으로, 여러 방향을 비교</h3><p>로고 컬러를 메인으로 서로 다른 레이아웃과 색 운용의 시안을 함께 제안했습니다. 최종안은 브랜드 블루를 화면의 틀로 쓰고, 결제 버튼과 합계처럼 행동이 필요한 곳에만 다른 색을 주어 시선이 갈 곳을 정했습니다.</p></div>
+      </div>
+
+      <div class="dec rev">
+        <figure class="shot"><img src="../assets/work/onnuri/pos-main.webp" width="1280" height="800" loading="lazy" alt="메인 판매 화면. 하단 결제 바에 조제 더하기 일반 빼기 할인은 총 결제금액이라는 식이 표시되어 있다."><figcaption>판매 탭과 하단 결제 바</figcaption></figure>
+        <div><span class="tag">한 화면 구조</span><h3>처방과 일반 판매를 한 목록에, 계산은 식으로</h3><p>처방조제를 판매 목록에 바로 불러와 이중 입력을 없앴습니다. 하단 결제 바는 ‘조제 + 일반 − 할인 = 총 결제금액’을 식 그대로 보여 주어, 고객에게 금액을 설명할 때 근거가 됩니다. 판매 탭(#1 #2 #3)과 단축키는 혼잡 시간에 여러 고객을 오가며 응대할 수 있도록 두었습니다.</p></div>
+      </div>
+
+      <div class="dec">
+        <figure class="shot"><img src="../assets/work/onnuri/pos-quick.webp" width="1280" height="800" loading="lazy" alt="상품 퀵 등록 팝업과 화면 오른쪽의 큰 온스크린 키보드."><figcaption>상품 퀵 등록 — 터치 단말용 입력</figcaption></figure>
+        <div><span class="tag">터치 단말</span><h3>투약대에서 손가락으로 끝나는 입력</h3><p>마우스와 키보드가 없는 올인원 단말이라, 등록 팝업과 온스크린 키보드를 한 화면에 나란히 두고 버튼을 크게 만들었습니다. 고객 퀵 등록도 같은 형식으로 맞춰 한 번 익히면 어디서든 같은 방식으로 입력합니다.</p></div>
+      </div>
+
+      <div class="dec rev">
+        <figure class="shot"><img src="../assets/work/onnuri/pos-price.webp" width="1280" height="800" loading="lazy" alt="상품 판매가 자동 입력 팝업. 최다 판매가, 최고 판매가, 최저 판매가 세 개의 큰 버튼."><figcaption>판매가 자동 입력</figcaption></figure>
+        <div><span class="tag">판단 줄이기</span><h3>가격을 외우지 않아도 되게</h3><p>판매가를 정할 때 참고할 최다·최고·최저 판매가를 세 개의 큰 버튼으로 보여 주어, 약사가 기억에 의존하지 않고 한 번에 고르도록 했습니다.</p></div>
+      </div>
+
+      <div class="dec">
+        <div class="trio" style="margin:0">
+          <figure class="shot"><img src="../assets/work/onnuri/cust-pay.webp" width="800" height="480" loading="lazy" alt="고객용 화면. 결제 바코드를 스캔해 달라는 안내와 결제 금액."></figure>
+          <figure class="shot"><img src="../assets/work/onnuri/cust-fail.webp" width="800" height="480" loading="lazy" alt="고객용 화면. 앱카드 결제 실패 안내."></figure>
+          <figure class="shot"><img src="../assets/work/onnuri/cust-summary.webp" width="800" height="480" loading="lazy" alt="고객용 화면. 처방과 일반 상품으로 나뉜 결제 상품 목록과 총 결제금액."></figure>
+        </div>
+        <div><span class="tag">두 개의 화면</span><h3>약사와 고객이 같은 정보를 각자의 화면에서</h3><p>고객을 향한 보조 디스플레이(800×480)는 결제 안내, 결제 실패, 결제 상품 요약을 보여 줍니다. 약사가 말로 설명하던 내용을 고객이 직접 확인할 수 있게 했습니다. 약사용 화면과 같은 용어·같은 금액 구조를 써서 두 화면이 하나의 흐름으로 읽힙니다.</p></div>
+      </div>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">04 · Result</p>
+      <h2>실제 약국의 투약대로</h2>
+      <p class="sub">디자인은 개발 결과물을 시안과 디자인 시스템에 대조하는 검수를 거쳐 실제 온누리 약국 POS로 배포되었고, 가맹 약국 영업에 쓰이는 브로슈어까지 이어졌습니다.</p>
+      <div class="pair">
+        <figure class="shot"><img src="../assets/work/onnuri/brochure-1.webp" width="1600" height="1138" loading="lazy" alt="온누리 안드로이드 포스 브로슈어 표지와 운영·도입 절차 페이지."><figcaption>영업 브로슈어 — 표지 · 도입 절차</figcaption></figure>
+        <figure class="shot"><img src="../assets/work/onnuri/brochure-2.webp" width="1600" height="1138" loading="lazy" alt="브로슈어 내지. 투약대에서 반복되는 네 가지 부담과 이를 한 화면에서 처리하는 화면 구성."><figcaption>영업 브로슈어 — 현장의 과제 · 화면 구성</figcaption></figure>
+      </div>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">05 · My role</p>
+      <h2>제가 한 일</h2>
+      <div class="role">
+        <div><h3>설계와 디자인</h3><ul><li>온누리 담당자 미팅으로 문제 정의</li><li>온누리 로고 컬러 기반 시안 탐색과 제안</li><li>약사용 화면 구조와 전 화면 UI (15차)</li><li>고객용 보조 화면, 아이콘, 앱 아이콘, 대기화면</li></ul></div>
+        <div><h3>품질과 확산</h3><ul><li>개발 결과물과 시안·디자인 시스템 대조 검수, 수정 요청</li><li>사내 기획·개발과 의견 조율</li><li>가맹 영업용 브로슈어(A3 8면) 디자인</li></ul></div>
+      </div>
+      <p class="note">화면의 고객명·상품·금액은 모두 예시 데이터입니다. 정량 성과 지표는 공유받지 못해 적지 않았습니다.</p>
+      <a class="back" href="../#highlights">포트폴리오로 돌아가기</a>
+    </div></section>
+  </main>
+  <footer><div class="wrap">© 2026 박영우 Park Young Woo · 온누리는 해당 브랜드 소유자의 상표입니다.</div></footer>
+</body>
+</html>

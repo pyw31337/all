@@ -1,4 +1,4 @@
-import { PROJECTS } from '../data/projects.js?v=20261125-2';
+import { PROJECTS } from '../data/projects.js?v=20261211-1';
 
 const $ = (s, el = document) => el.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,6 +38,7 @@ const others = PROJECTS.filter(p => !featured.includes(p));
 
 const rows = p => `
   <dl class="iwb">
+    ${p.role ? `<div><dt>역할</dt><dd>${esc(p.role)}</dd></div>` : ''}
     <div><dt>의도</dt><dd>${esc(p.intent || p.summary)}</dd></div>
     ${p.why ? `<div><dt>왜</dt><dd>${esc(p.why)}</dd></div>` : ''}
     ${p.benefit ? `<div><dt>이익</dt><dd>${esc(p.benefit)}</dd></div>` : ''}

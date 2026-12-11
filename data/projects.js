@@ -16,6 +16,7 @@ export const PROJECTS = [
   {
     id: 'camp',
     slug: 'camp',
+    role: '기획·디자인·운영 단독 · 기여도 100%',
     title: '렛츠 캠핑',
     titleEn: "Let's Camp",
     summaryEn: "Compare campsites by spec — like a price-comparison site.",
@@ -77,6 +78,7 @@ export const PROJECTS = [
   {
     id: 'culture',
     slug: 'culture',
+    role: '기획·디자인·운영 단독 · 기여도 100%',
     title: '컬처플로우',
     titleEn: 'Culture Flow',
     summaryEn: "A cultural events hub that now powers my other services.",
@@ -138,6 +140,7 @@ export const PROJECTS = [
   {
     id: 'cctv',
     slug: 'cctv',
+    role: '기획·디자인·운영 단독 · 기여도 100%',
     title: '렛츠 뷰',
     titleEn: "Let's View",
     summaryEn: "See every camera along a road or around a spot — at once.",
@@ -199,6 +202,7 @@ FFmpeg 기반 저지연 HLS 변환 프록시와 적응형 수집(Adaptive Collec
   {
     id: 'pick',
     slug: 'pick',
+    role: '기획·디자인·운영 단독 · 기여도 100%',
     title: '렛츠 픽',
     titleEn: "Let's Pick",
     summaryEn: "Extract original media, SVG and CSS tokens in one click.",
@@ -259,6 +263,7 @@ FFmpeg 기반 저지연 HLS 변환 프록시와 적응형 수집(Adaptive Collec
   {
     id: 'calendar',
     slug: 'calendar',
+    role: '기획·디자인·운영 단독 · 기여도 100%',
     title: '렛츠 캘린더',
     titleEn: "Let's Calendar",
     summaryEn: "One timeline for who, where, what and how much — per gathering.",
@@ -352,6 +357,7 @@ FFmpeg 기반 저지연 HLS 변환 프록시와 적응형 수집(Adaptive Collec
   {
     id: 'hair',
     slug: 'hair',
+    role: '기획·디자인·운영 단독 · 기여도 100%',
     title: '렛츠 헤어',
     titleEn: "Let's Hair",
     summaryEn: "Sign-up-free booking, plus a 360° style catalog for consultations.",
@@ -421,6 +427,7 @@ FFmpeg 기반 저지연 HLS 변환 프록시와 적응형 수집(Adaptive Collec
   {
     id: 'news',
     slug: 'news',
+    role: '기획·디자인·운영 단독 · 기여도 100%',
     title: '뉴스보드',
     titleEn: 'NewsBoard',
     summaryEn: 'Today\'s top issues, and the timeline behind them.',
@@ -451,6 +458,7 @@ FFmpeg 기반 저지연 HLS 변환 프록시와 적응형 수집(Adaptive Collec
   {
     id: 'limery',
     slug: 'limery',
+    role: '기획·디자인 단독 · 기여도 100%',
     title: '라임리',
     titleEn: 'Limery',
     summaryEn: 'Where it started — and why it paused.',

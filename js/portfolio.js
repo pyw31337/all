@@ -1,4 +1,5 @@
-import { PROJECTS } from '../data/projects.js?v=20261211-2';
+import { PROJECTS } from '../data/projects.js?v=20261211-3';
+import { COMPARE } from '../data/compare.js?v=20261211-3';
 
 const $ = (s, el = document) => el.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,6 +44,12 @@ const rows = p => `
     ${p.why ? `<div><dt>왜</dt><dd>${esc(p.why)}</dd></div>` : ''}
     ${p.benefit ? `<div><dt>이익</dt><dd>${esc(p.benefit)}</dd></div>` : ''}
   </dl>`;
+const cmp = p => { const c = COMPARE[p.id]; if (!c) return '';
+  return `<details class="cmp"><summary>유사 서비스와 비교 <span lang="en">/ Compared</span></summary>
+    <ul class="cmp__rivals">${c.rivals.map(([n, pro, con]) => `<li><b>${esc(n)}</b><span class="cmp__pro"><i aria-label="장점">+</i>${esc(pro)}</span><span class="cmp__con"><i aria-label="아쉬운 점">−</i>${esc(con)}</span></li>`).join('')}</ul>
+    <p class="cmp__t">${esc(p.title)}의 차별점</p>
+    <ol class="cmp__edge">${c.edge.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+  </details>`; };
 const links = p => `
   <div class="plinks">
     ${p.url ? `<a class="btn btn--accent btn--sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">서비스 보기 <span lang="en">/ Visit</span> ↗</a>` : ''}
@@ -59,14 +66,14 @@ $('#featured').innerHTML = featured.map((p, i) => `
     <a class="fp__shot" ${p.url ? `href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"` : ''} aria-label="${esc(p.title)} 화면">
       ${p.screenshot ? `<img src="${esc(p.screenshot)}" alt="${esc(p.title)} 서비스 화면" loading="lazy" decoding="async">` : ''}
     </a>
-    <div class="fp__body"><span class="fp__no">05-${i + 1}</span>${head(p)}${rows(p)}${links(p)}</div>
+    <div class="fp__body"><span class="fp__no">05-${i + 1}</span>${head(p)}${rows(p)}${cmp(p)}${links(p)}</div>
   </article>`).join('');
 
 $('#others').innerHTML = others.map((p, i) => `
   <article class="op reveal ${p.status === 'archived' ? 'is-archived' : ''}" style="--accent:${esc('var(--brand)')}">
     <div class="op__shot">${p.screenshot ? `<img src="${esc(p.screenshot)}" alt="${esc(p.title)} 서비스 화면" loading="lazy" decoding="async">` : `<div class="op__ph" aria-hidden="true"><span>${esc(p.titleEn || p.title)}</span></div>`}
       ${p.status === 'archived' ? `<span class="badge">Archived · ${esc(p.badge || '')}</span>` : ''}${p.status === 'beta' ? `<span class="badge badge--beta">${esc(p.statusLabel || 'Beta')} · ${esc(p.badge || '')}</span>` : ''}</div>
-    <div class="op__body"><span class="fp__no op__no">05-${featured.length + i + 1}</span>${head(p)}${rows(p)}${links(p)}</div>
+    <div class="op__body"><span class="fp__no op__no">05-${featured.length + i + 1}</span>${head(p)}${rows(p)}${cmp(p)}${links(p)}</div>
   </article>`).join('');
 
 /* Ontology: living force-directed graph (canvas, no libs) */

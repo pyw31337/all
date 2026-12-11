@@ -1,4 +1,4 @@
-import { PROJECTS } from '../data/projects.js?v=20261211-1';
+import { PROJECTS } from '../data/projects.js?v=20261211-2';
 
 const $ = (s, el = document) => el.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

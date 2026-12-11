@@ -114,3 +114,9 @@
 - `work/onnuri-pos.html` 단독 페이지(인라인 CSS, 라이트/다크, theme localStorage 공유). 01-1 카드(`.pf--case`)에서 링크.
 - `.pf__role`(역할 배지 줄), `.caps`(역량 6개) — portfolio.css 하단 v19 블록. projects.js `role` 필드 → 카드 첫 행 "역할".
 - 데이터 기반 개선·VOC는 근거 없음 → 주장 금지(INTERVIEW §15).
+
+## v20 (2026-12-11) — 서비스 최신화
+- 신규 10개(people·law·metro·art·music·asset·insu·cart·meat·yasu) 추가, 카테고리 `finance`(경제 & 생활비). 뉴스보드 → 렛츠뉴스(live).
+- 스크린샷 재촬영(1280×800, 9초 대기): camp·culture·pick·hair·news + 신규. 캘린더(로그인 화면)·렛츠 뷰(헤드리스 영상 미재생)는 기존 이미지 유지.
+- 렛츠허브(`lets`)는 비밀번호 화면이라 카드에서 제외. 히어로 허브(7개)·관계도는 기존 유지.
+- 신규 서비스의 `why`는 제작 계기를 인터뷰하지 않아 비워 둠(people만 인터뷰 근거로 작성).

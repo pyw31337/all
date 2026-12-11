@@ -19,7 +19,17 @@
 | **렛츠 픽** | Let's Pick (`pick`) | 생산성 & 도구 | 원본 미디어·SVG·CSS 토큰 원클릭 추출 확장도구 (v1.4.9) | [바로가기](https://pyw31337.github.io/pick/) | [GitHub](https://github.com/pyw31337/pick) |
 | **렛츠 캘린더** | Let's Calendar (`calendar`) | 문화 & 라이프 | 로그인 없는 실시간 모임 일정 조율 & 가능 날짜 웹 달력 | [바로가기](https://pyw31337.github.io/calendar/?id=cw) | [GitHub](https://github.com/pyw31337/calendar) |
 | **렛츠 헤어** | Let's Hair (`hair`) | 생산성 & 도구 | 무가입 미용실 예약 + 360° 스타일 카탈로그·상담 시뮬레이터 | [바로가기](https://pyw31337.github.io/hair/?shop=jhair) | [GitHub](https://github.com/pyw31337/hair) |
-| **뉴스보드** | NewsBoard (`news`) | 뉴스 & 인사이트 | 오늘의 이슈 10 + 인물·사건 타임라인, 만지는 뉴스 (제작 중) | [바로가기](https://pyw31337.github.io/news/) | [GitHub](https://github.com/pyw31337/news) |
+| **렛츠뉴스** | Let's News (`news`) | 뉴스 & 인사이트 | 기사를 사건별로 묶고 언론사별 시각 차이·사건 흐름 추적 | [바로가기](https://pyw31337.github.io/news/) | [GitHub](https://github.com/pyw31337/news) |
+| **렛츠피플** | Let's People (`people`) | 뉴스 & 인사이트 | 오늘 뉴스에 오른 인물과 이유, 인물·관계·지분 | [바로가기](https://pyw31337.github.io/people/) | [GitHub](https://github.com/pyw31337/people) |
+| **렛츠로** | Let's Law (`law`) | 뉴스 & 인사이트 | 상황별 근거 조문·판례·대응 순서 | [바로가기](https://pyw31337.github.io/law/) | [GitHub](https://github.com/pyw31337/law) |
+| **렛츠메트로** | Let's Metro (`metro`) | 모빌리티 & 인프라 | 수도권 전철·버스·편의시설 실시간 관제 | [바로가기](https://pyw31337.github.io/metro/) | [GitHub](https://github.com/pyw31337/metro) |
+| **렛츠아트** | Let's Art (`art`) | 문화 & 라이프 | 세계 미술관 공개 소장품을 거실 액자로, 음성 도슨트 | [바로가기](https://pyw31337.github.io/art/) | [GitHub](https://github.com/pyw31337/art) |
+| **렛츠뮤직** | Let's Music (`music`) | 문화 & 라이프 | 퍼블릭 도메인·CC 음원 턴테이블 라운지 | [바로가기](https://pyw31337.github.io/music/) | [GitHub](https://github.com/pyw31337/music) |
+| **렛츠에셋** | Let's Asset (`asset`) | 경제 & 생활비 | 주식·ETF·아파트 실거래·공시 대시보드 | [바로가기](https://pyw31337.github.io/asset/) | [GitHub](https://github.com/pyw31337/asset) |
+| **렛츠인슈** | Let's Insu (`insu`) | 경제 & 생활비 | 공시 원문 기반 보험 상품 스펙 비교 | [바로가기](https://pyw31337.github.io/insu/) | [GitHub](https://github.com/pyw31337/insu) |
+| **렛츠카트** | Let's Cart (`cart`) | 경제 & 생활비 | 생필품 100g·1개 단가 비교, 핫딜·중고 시세 | [바로가기](https://pyw31337.github.io/cart/) | [GitHub](https://github.com/pyw31337/cart) |
+| **렛츠미트** | Let's Meat (`meat`) | 경제 & 생활비 | 한우·삼겹살 100g당 가격 기록 | [바로가기](https://pyw31337.github.io/meat/) | [GitHub](https://github.com/pyw31337/meat) |
+| **야수의 심장** | Heart of the Beast (`yasu`) | 경제 & 생활비 | 1980~2026 대한민국 증시 46년 시뮬레이션 게임 | [바로가기](https://pyw31337.github.io/yasu/) | [GitHub](https://github.com/pyw31337/yasu) |
 
 ---
 

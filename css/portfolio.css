@@ -77,7 +77,7 @@ small{display:block}
 .hero__scroll span{position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#14161a;animation:wheel 2s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);padding-top:clamp(48px,7vw,90px);padding-bottom:clamp(48px,7vw,90px)}
-.stat{padding:0 var(--lds-sp-5, 20px);border-left:1px solid var(--line)}.stat:first-child{border-left:0;padding-left:0}
+.stat{padding:0 var(--lds-sp-5, 20px)}.stat:first-child{padding-left:0}
 .stat b{display:block;font-size:clamp(34px,4.4vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .stat b i{font-style:normal}
 .stat span{display:block;margin-top:var(--lds-sp-3, 12px);font-size:var(--lds-fs-body, 15px);color:var(--ink2);font-weight:500}

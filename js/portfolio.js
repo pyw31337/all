@@ -1,5 +1,5 @@
-import { PROJECTS } from '../data/projects.js?v=20261211-3';
-import { COMPARE } from '../data/compare.js?v=20261211-3';
+import { PROJECTS } from '../data/projects.js?v=20261214-1';
+import { COMPARE } from '../data/compare.js?v=20261214-1';
 
 const $ = (s, el = document) => el.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,10 +32,13 @@ const onScroll = () => nav.classList.toggle('is-solid', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* Projects */
-const ORDER = ['calendar', 'culture', 'cctv'];
-const featured = ORDER.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean)
-  .concat(PROJECTS.filter(p => p.featured && !ORDER.includes(p.id)));
-const others = PROJECTS.filter(p => !featured.includes(p));
+// Works 전체 순서. 대표 3개(컬처플로우·렛츠뷰·렛츠캘린더)가 앞자리를 차지한다.
+const ORDER = ['culture', 'cctv', 'calendar', 'camp', 'art', 'music', 'news', 'people', 'asset', 'law', 'insu', 'hair', 'cart', 'pick', 'meat', 'limery', 'metro'];
+const rank = new Map(ORDER.map((id, i) => [id, i]));
+const sorted = [...PROJECTS].sort((a, b) =>
+  (rank.get(a.id) ?? ORDER.length) - (rank.get(b.id) ?? ORDER.length));
+const featured = sorted.filter(p => p.featured);
+const others = sorted.filter(p => !p.featured);
 
 const rows = p => `
   <dl class="iwb">

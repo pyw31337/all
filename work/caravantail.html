@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>카라반테일 — 케이스 스터디 · 박영우</title>
+  <meta name="description" content="정식 수입 카라반 브랜드 카라반테일의 첫 웹사이트부터 경차 캠핑카 로디, 캠핑카 셰어링 꿈카까지. 시장 문제, 유사 서비스 비교, 제안 시안의 과정과 역할을 정리한 케이스 스터디.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="카라반테일 — 케이스 스터디 · 박영우">
+  <meta property="og:description" content="알음알음 사던 카라반을, 보고 타 보고 고치는 브랜드로. 2017–2021 카라반테일팀과 함께한 디자인 과정.">
+  <meta property="og:image" content="https://pyw31337.github.io/all/assets/work/caravantail/ct-main.webp">
+  <meta name="theme-color" content="#ffffff">
+  <script>(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+  <style>
+    :root{--font:var(--lds-font-sans,"Pretendard Variable",Pretendard,sans-serif);--lds-accent:#1F3A8A;--lds-accent-deep:#162C6B;--lds-accent-soft:#EEF2FB;--lds-focus:#1F3A8A;--bg:#fff;--bg2:#f7f8fa;--card:#fff;--ink:#111418;--ink2:#3a3f48;--ink3:#5B6270;--en:#A3A9B4;--line:#E4E7EC;--brand:#1F3A8A;--brand-50:#EEF2FB;--hl:#FF8A1F;--r:var(--lds-r-xl,24px);--maxw:var(--lds-page-max,1320px);--pad:var(--lds-gutter,clamp(16px,4vw,32px))}
+    [data-theme=dark]{--bg:#0b0d12;--bg2:#11141b;--card:#131721;--ink:#f1f2f4;--ink2:#b5bac4;--ink3:#9DA3AE;--en:#6B7280;--line:rgba(255,255,255,.09);--brand:#8FA4E8;--brand-50:#161C2E}
+    *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+    img{max-width:100%;height:auto;display:block}a{color:inherit}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+    .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+    .top a{text-decoration:none;font-weight:700;font-size:var(--lds-fs-body, 15px);display:inline-flex;align-items:center;gap:var(--lds-sp-2, 8px)}
+    .top small{color:var(--en);font-weight:500}
+    .eyebrow{margin:0 0 var(--lds-sp-4, 16px);font-size:var(--lds-fs-caption, 12px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+    .hero{padding:clamp(56px,8vw,110px) 0 clamp(36px,5vw,60px)}
+    h1{margin:0;font-size:clamp(30px,4.6vw,58px);line-height:1.22;letter-spacing:-.045em;font-weight:800}
+    h1 mark,h2 mark{background:linear-gradient(transparent 60%,rgba(255,138,31,.32) 0);color:inherit}
+    .lead{margin:var(--lds-sp-5, 20px) 0 0;font-size:clamp(15px,1.5vw,20px);color:var(--ink2);max-width:46em}
+    .meta{margin:var(--lds-sp-8, 32px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lds-sp-3, 12px)}
+    .meta div{padding:var(--lds-sp-4, 16px) var(--lds-sp-5, 20px);border:1px solid var(--line);border-radius:var(--lds-r-lg, 16px);background:var(--card)}
+    .meta dt{font-size:var(--lds-fs-caption, 12px);font-weight:700;color:var(--brand);letter-spacing:.04em}
+    .meta dd{margin:var(--lds-sp-1, 4px) 0 0;font-size:var(--lds-fs-body, 15px);font-weight:600;line-height:1.5}
+    .meta dd small{display:block;font-size:var(--lds-fs-caption, 12px);color:var(--ink3);font-weight:500;margin-top:2px}
+    .meta .key{background:#1F3A8A;border-color:transparent;color:#fff}.meta .key dt{color:#C3CFF5}.meta .key dd small{color:#D5DDF5}
+    .shot{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 30px 60px -34px rgba(16,24,40,.35)}
+    .shot figcaption{padding:var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);font-size:var(--lds-fs-sm, 13px);color:var(--ink3);background:var(--card);border-top:1px solid var(--line)}
+    section{padding:clamp(56px,8vw,100px) 0}
+    section+section{border-top:1px solid var(--line)}
+    h2{margin:0 0 var(--lds-sp-3, 12px);font-size:clamp(24px,3vw,48px);letter-spacing:-.04em;line-height:1.3;font-weight:800}
+    .sub{margin:0 0 var(--lds-sp-8, 32px);color:var(--ink3)}
+    .pains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lds-sp-4, 16px)}
+    .pains li{padding:var(--lds-sp-6, 24px);border-radius:var(--lds-r-xl, 24px);background:var(--bg2);border:1px solid var(--line)}
+    .pains b{display:block;font-size:var(--lds-fs-lg, 17px);margin-bottom:var(--lds-sp-1, 4px)}.pains span{color:var(--ink2);font-size:var(--lds-fs-body, 15px)}
+    .pains i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:var(--lds-fs-caption, 12px);font-weight:800;margin-bottom:var(--lds-sp-3, 12px)}
+    .quote{margin:var(--lds-sp-6, 24px) 0 0;padding:var(--lds-sp-5, 20px) var(--lds-sp-6, 24px);border-left:3px solid var(--hl);background:var(--bg2);border-radius:0 var(--lds-r-lg, 16px) var(--lds-r-lg, 16px) 0;color:var(--ink2)}
+    .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lds-sp-4, 16px);counter-reset:s}
+    .steps li{position:relative;padding:var(--lds-sp-6, 24px) var(--lds-sp-6, 24px) var(--lds-sp-6, 24px);border-radius:var(--lds-r-xl, 24px);border:1px solid var(--line);background:var(--card);counter-increment:s}
+    .steps li::before{content:counter(s,decimal-leading-zero);font-size:var(--lds-fs-caption, 12px);font-weight:800;color:var(--hl);letter-spacing:.08em}
+    .steps b{display:block;font-size:var(--lds-fs-lg, 17px);margin:var(--lds-sp-2, 8px) 0 var(--lds-sp-1, 4px)}.steps span{font-size:var(--lds-fs-body, 15px);color:var(--ink2)}
+    .dec{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:clamp(36px,5vw,60px)}
+    .dec:first-of-type{margin-top:0}
+    .dec.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.dec.rev .shot{order:2}
+    .dec h3{margin:0 0 var(--lds-sp-2, 8px);font-size:clamp(20px,2vw,24px);letter-spacing:-.03em;line-height:1.4}
+    .dec p{margin:0;color:var(--ink2);font-size:var(--lds-fs-body, 15px)}
+    .dec .tag{display:inline-block;margin-bottom:var(--lds-sp-3, 12px);font-size:var(--lds-fs-caption, 12px);font-weight:700;color:var(--brand);background:var(--brand-50);padding:3px var(--lds-sp-3, 12px);border-radius:var(--lds-r-full, 999px)}
+    .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lds-sp-3, 12px);margin-top:var(--lds-sp-6, 24px)}
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lds-sp-4, 16px)}
+    .rounds{display:flex;flex-wrap:wrap;gap:var(--lds-sp-2, 8px);list-style:none;margin:var(--lds-sp-6, 24px) 0 0;padding:0}
+    .rounds li{font-size:var(--lds-fs-sm, 13px);padding:var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);border-radius:var(--lds-r-full, 999px);border:1px solid var(--line);background:var(--card);color:var(--ink2)}
+    .rounds li b{color:var(--brand);margin-right:var(--lds-sp-2, 8px)}
+    .role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lds-sp-4, 16px)}
+    .role div{padding:var(--lds-sp-6, 24px);border-radius:var(--lds-r-xl, 24px);border:1px solid var(--line);background:var(--card)}
+    .role h3{margin:0 0 var(--lds-sp-3, 12px);font-size:var(--lds-fs-lg, 17px)}.role ul{margin:0;padding-left:var(--lds-sp-5, 20px);color:var(--ink2);font-size:var(--lds-fs-body, 15px)}.role li+li{margin-top:var(--lds-sp-1, 4px)}
+    .note{font-size:var(--lds-fs-caption, 12px);color:var(--ink3);margin-top:var(--lds-sp-6, 24px)}
+    .back{display:inline-flex;margin-top:var(--lds-sp-10, 40px);padding:var(--lds-sp-3, 12px) var(--lds-sp-5, 20px);border-radius:var(--lds-r-full, 999px);background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:var(--lds-fs-body, 15px)}
+    footer{padding:var(--lds-sp-10, 40px) 0 var(--lds-sp-16, 64px);color:var(--ink3);font-size:var(--lds-fs-sm, 13px)}
+    @media (max-width:860px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dec,.dec.rev{grid-template-columns:1fr}.dec.rev .shot{order:0}}
+    @media (max-width:560px){.meta,.pains,.steps,.pair,.role{grid-template-columns:1fr}.trio{grid-template-columns:1fr}}
+  
+    .meta .key{background:#B4232A}.meta .key dt{color:#FFD3D0}.meta .key dd small{color:#FFE1DE}
+    .ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lds-sp-4, 16px);margin-top:var(--lds-sp-6, 24px)}
+    .ask div{padding:var(--lds-sp-6, 24px);border-radius:var(--lds-r-xl, 24px);background:var(--brand-50);border:1px solid var(--line)}
+    .ask b{display:block;font-size:var(--lds-fs-lg, 17px);margin-bottom:var(--lds-sp-1, 4px)}.ask span{color:var(--ink2);font-size:var(--lds-fs-body, 15px)}
+    .who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lds-sp-4, 16px)}
+    .who li{padding:var(--lds-sp-6, 24px);border-radius:var(--lds-r-xl, 24px);border:1px solid var(--line);background:var(--card)}
+    .who b{display:block;font-size:var(--lds-fs-lg, 17px)}.who em{display:block;font-style:normal;font-size:var(--lds-fs-sm, 13px);color:var(--hl);font-weight:700;margin:2px 0 var(--lds-sp-2, 8px)}.who span{color:var(--ink2);font-size:var(--lds-fs-body, 15px)}
+    .cmpt{width:100%;border-collapse:collapse;font-size:var(--lds-fs-body, 15px)}
+    .cmpt th,.cmpt td{text-align:left;vertical-align:top;padding:var(--lds-sp-4, 16px) var(--lds-sp-3, 12px);border-bottom:1px solid var(--line)}
+    .cmpt thead th{font-size:var(--lds-fs-caption, 12px);color:var(--ink3);letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+    .cmpt tbody th{font-weight:700;width:22%}.cmpt td{color:var(--ink2)}
+    .cmpt tr.us{background:var(--brand-50)}.cmpt tr.us th{color:var(--brand)}
+    .tw{overflow-x:auto;border-radius:var(--lds-r-lg, 16px)}
+    .edge{list-style:none;margin:var(--lds-sp-6, 24px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lds-sp-3, 12px)}
+    .edge li{padding:var(--lds-sp-4, 16px) var(--lds-sp-5, 20px);border-radius:var(--lds-r-lg, 16px);border:1px solid var(--line);background:var(--card);font-size:var(--lds-fs-body, 15px)}
+    .edge li b{display:block;color:var(--brand)}
+    .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--lds-sp-3, 12px)}
+    .flow li{padding:var(--lds-sp-5, 20px);border-radius:var(--lds-r-lg, 16px);background:var(--bg2);border:1px solid var(--line)}
+    .flow li.p{background:#FFF3E8;border-color:#FFD2A8}[data-theme=dark] .flow li.p{background:#2a1d10;border-color:#5a3a1a}
+    .flow b{display:block;font-size:var(--lds-fs-body, 15px)}.flow span{font-size:var(--lds-fs-sm, 13px);color:var(--ink2)}
+    .flow i{font-style:normal;font-size:var(--lds-fs-caption, 12px);font-weight:800;color:var(--ink3)}.flow li.p i{color:var(--hl)}
+    .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lds-sp-4, 16px)}
+    .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+    .tl li{position:relative;padding:0 0 var(--lds-sp-5, 20px) var(--lds-sp-6, 24px)}
+    .tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--hl)}
+    .tl time{font-size:var(--lds-fs-sm, 13px);font-weight:700;color:var(--brand)}.tl b{display:block}.tl span{color:var(--ink2);font-size:var(--lds-fs-body, 15px)}
+    .ext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,60px)}
+    .ext h3{margin:0 0 var(--lds-sp-2, 8px);font-size:clamp(20px,2vw,26px);letter-spacing:-.03em}
+    .ext p{margin:0 0 var(--lds-sp-3, 12px);color:var(--ink2)}
+    .ext .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lds-sp-3, 12px)}
+    .mini{width:100%;border-collapse:collapse;font-size:var(--lds-fs-sm, 13px);margin-top:var(--lds-sp-3, 12px)}
+    .mini th,.mini td{text-align:left;vertical-align:top;padding:var(--lds-sp-2, 8px);border-bottom:1px solid var(--line)}.mini td{color:var(--ink2)}.mini th{width:30%}
+    @media (max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ext{grid-template-columns:1fr}.who{grid-template-columns:1fr}}
+    @media (max-width:560px){.ask,.edge,.ba,.flow,.ext .grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a href="../#highlights">← 포트폴리오 <small>/ Portfolio</small></a>
+    <a href="../#profile">박영우</a>
+  </div></header>
+
+  <main>
+    <div class="wrap hero">
+      <p class="eyebrow">Case Study · 코리아센터 디자인UX본부 · 2017–2021</p>
+      <h1>알음알음 사던 카라반을,<br><mark>보고·타 보고·고치는 브랜드로</mark></h1>
+      <p class="lead">해외 카라반을 정식 수입해 판매하고 A/S까지 책임지며 전국 대리점을 하나의 브랜드로 키우려던 카라반테일팀의 첫 웹사이트입니다. 사이트에서 시작해 경차 캠핑카 ‘로디’, 캠핑카 렌트·셰어링 ‘꿈카’까지 같은 팀과 4년 동안 브랜드를 함께 넓혔습니다.</p>
+      <dl class="meta">
+        <div class="key"><dt>역할</dt><dd>디자인 담당 팀장 · 단독 디자인<small>니즈 파악 · 제안 시안 · 카피 정리 · 비주얼 합성</small></dd></div>
+        <div class="key"><dt>기여도</dt><dd>디자인 100%<small>PC웹 49개 화면, 브로슈어, 프로모션, 캐릭터</small></dd></div>
+        <div><dt>기간</dt><dd>2017 착수 – 2018.02 오픈<small>후속 작업 2019.12 – 2021.02</small></dd></div>
+        <div><dt>요청 부서</dt><dd>코리아센터 카라반테일팀<small>영업·마케팅 담당자가 화면 기획을 전달</small></dd></div>
+        <div><dt>대상</dt><dd>예비 구매자 · 오너 · 예비 가맹점주</dd></div>
+        <div><dt>결과</dt><dd>사이트 오픈, 로디·꿈카로 확장<small>정량 지표는 공유받지 못했습니다</small></dd></div>
+      </dl>
+    </div>
+    <div class="wrap">
+      <figure class="shot"><img src="../assets/work/caravantail/ct-main.webp" width="1600" height="1446" alt="카라반테일 메인 화면. 노을 진 하늘 아래 화성 신센터 건물 사진이 화면 전체를 채우고, 아래에 빨강·검정·흰색 블록으로 소식 타일이 이어진다."><figcaption>메인 — 직접 지은 화성 신센터를 첫 화면에 크게. 소식은 컬러 블록 타일로</figcaption></figure>
+    </div>
+
+    <section><div class="wrap">
+      <p class="eyebrow">01 · Context</p>
+      <h2>카라반을 사려면 ‘아는 사람’이 필요했습니다</h2>
+      <p class="sub">2017년 무렵 국내에는 카라반을 제대로 유통·공급하는 회사가 마땅히 없었습니다.</p>
+      <ul class="pains">
+        <li><i>1</i><b>영세 제작 업체 중심의 시장</b><span>1톤 화물차를 개조해 모터홈으로 납품하는 소규모 업체가 주류였습니다.</span></li>
+        <li><i>2</i><b>흩어진 정보</b><span>예비 구매자는 네이버 카페 같은 곳에서 알음알음으로 업체와 모델을 찾아야 했습니다.</span></li>
+        <li><i>3</i><b>직접 볼 곳이 없음</b><span>쇼룸이 없어 수천만 원짜리 차를 타 보지 못한 채 결정해야 했습니다.</span></li>
+        <li><i>4</i><b>불안한 사후 관리</b><span>A/S가 부실하고, 구입한 업체 한 곳에 묶여 있었습니다.</span></li>
+      </ul>
+      <p class="quote">카라반테일은 해외 공식 브랜드의 물량을 계약해 <b>정식 수입·납품하고 A/S를 직접 맡으며</b>, 화성에 쇼룸과 정비센터를 짓고 <b>전국 가맹점을 모집</b>해 하나의 브랜드로 키우려 했습니다. 웹사이트는 이 약속을 처음 보여 주는 얼굴이었습니다.</p>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">02 · Who</p>
+      <h2>세 사람에게 각각 다른 확신이 필요했습니다</h2>
+      <p class="sub">한 사이트가 구매 전, 구매 후, 사업 파트너를 동시에 상대해야 했습니다.</p>
+      <ul class="who">
+        <li><b>예비 구매자</b><em>“믿고 사도 될까?”</em><span>규모 있는 전시장, 정식 수입 브랜드, 직접 시승하고 상담할 수 있는 공간</span></li>
+        <li><b>카라반 오너</b><em>“산 뒤에도 챙겨 줄까?”</em><span>가까운 대리점 A/S, 온라인 A/S 접수, 오너 전용 혜택(테일플란츠)</span></li>
+        <li><b>예비 가맹점주</b><em>“함께할 만한 브랜드인가?”</em><span>본점 규모와 정비 역량, 브랜드 라인업, 소식과 행사로 보이는 활동성</span></li>
+      </ul>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">03 · Landscape</p>
+      <h2>유사한 선택지와 비교했습니다</h2>
+      <p class="sub">당시 예비 구매자가 카라반·캠핑카를 접하던 경로를 장단점으로 나눠 보고, 카라반테일만 말할 수 있는 것을 찾았습니다.</p>
+      <div class="tw"><table class="cmpt">
+        <thead><tr><th>선택지</th><th>장점</th><th>아쉬운 점</th></tr></thead>
+        <tbody>
+          <tr><th>1톤 화물차 개조 모터홈 제작 업체</th><td>국내 도로와 예산에 맞춘 맞춤 제작</td><td>쇼룸·온라인 정보가 적고, A/S는 제작한 업체 한 곳에 의존</td></tr>
+          <tr><th>개인·소규모 직수입 딜러</th><td>다양한 해외 모델, 가격 협상 여지</td><td>정보가 카페 글과 매물 게시물에 흩어짐, 부품·정식 A/S가 불확실</td></tr>
+          <tr><th>커뮤니티·중고 거래</th><td>실사용자 후기와 낮은 진입 가격</td><td>상태 확인·보증이 어렵고, 결국 다시 ‘아는 사람’을 찾아야 함</td></tr>
+          <tr><th>캠핑장 정박형 카라반 숙박</th><td>부담 없이 한 번 경험해 볼 수 있음</td><td>구매 상담, 견인·보관·정비 정보는 얻을 수 없음</td></tr>
+          <tr class="us"><th>카라반테일</th><td>해외 공식 브랜드 정식 수입, 본점 쇼룸·정비센터, 전국 대리점 A/S 연계</td><td>새 브랜드라 인지도와 신뢰를 처음부터 쌓아야 함 → 사이트의 과제</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="edge">
+        <li><b>규모를 보여 준다</b>직접 지은 건물·전시장·정비센터 사진을 화면 전체로</li>
+        <li><b>공식성을 보여 준다</b>엘디스·펜트·하비·위네바고 등 8개 브랜드를 각각의 브랜드 페이지로</li>
+        <li><b>사후를 약속한다</b>대리점 지도, 온라인 A/S 접수, 1:1 문의, 마이카라반</li>
+        <li><b>오너를 묶는다</b>오너 전용 숙박·혜택 ‘테일플란츠’ 소개와 예약 캘린더</li>
+      </ul>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">04 · Process</p>
+      <h2>기획서를 넘어선 제안이 선택되도록</h2>
+      <p class="sub">화면 기획은 영업·마케팅 담당자가 들어갈 내용을 중심으로 1–2개 넘겨 주었습니다. 저는 그 기획을 존중한 안과, 상품을 이해한 뒤의 제안을 함께 보여 주었습니다.</p>
+      <div class="ask">
+        <div><b>질문 1 · 지금의 문제는 무엇인가?</b><span>새 디자인이 기존의 무엇을 해결하는지 먼저 정리하면, 바꿀 명분이 생깁니다.</span></div>
+        <div><b>질문 2 · 무엇을 가장 강조하고 싶은가?</b><span>목표가 분명하면 결과물이 취향 싸움이 아니라 목표에 대한 판단이 됩니다.</span></div>
+      </div>
+      <p class="sub" style="margin-top:32px">모든 작업은 이 두 질문으로 시작했습니다. 그 뒤의 흐름은 이렇습니다.</p>
+      <ol class="flow">
+        <li><i>01</i><b>팀 미팅</b><span>카라반테일팀과 서비스 구상·니즈 파악</span></li>
+        <li><i>02</i><b>기획안 1·2안</b><span>전달받은 화면 기획을 충실히 디자인</span></li>
+        <li class="p"><i>03 · 제안</i><b>제안 시안 1–2안</b><span>상품을 이해한 뒤 강조할 것을 다시 짠 안. 총 3–4안</span></li>
+        <li class="p"><i>04 · 제안</i><b>카피와 비중</b><span>카피를 다듬고 더하며, 섹션 우선순위와 크기 비율을 결정</span></li>
+        <li class="p"><i>05 · 제안</i><b>소스 없는 장면 합성</b><span>원본 사진이 없는 장면을 현실감 있는 합성 이미지로</span></li>
+        <li><i>06</i><b>합리적 명분 제시</b><span>‘왜 이 안인가’를 문제·목표로 설명해 선택을 도움</span></li>
+        <li><i>07</i><b>조율</b><span>기획자마다 다른 성향을 파악해 진행 방식을 조정</span></li>
+        <li><i>08</i><b>오픈과 확장</b><span>사이트 오픈 후 로디·꿈카까지 같은 팀과 이어짐</span></li>
+      </ol>
+      <p class="quote">기획자는 디자이너가 표현할 수 있는 범위를 미리 알기 어렵고, 원본 소스도 부족했습니다. 그래서 상상으로만 남던 장면을 제가 합성 비주얼로 먼저 보여 주었고, 와이드한 이미지 중심 구성이 평가자들에게 설득력을 얻어 제안 시안이 채택되는 경우가 많았습니다. 자신의 기획이 확고한 기획자와는 초반에 어려움도 있었지만, 여러 프로젝트를 함께하며 성향에 맞춰 진행 방식을 바꿨습니다.</p>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">05 · Design decisions</p>
+      <h2>무엇을 어떻게 차별화했는가</h2>
+      <p class="sub">PC웹 49개 화면 중 판단이 담긴 장면들입니다.</p>
+
+      <div class="dec">
+        <figure class="shot"><img src="../assets/work/caravantail/ct-section.webp" width="1600" height="1236" loading="lazy" alt="전시장 및 정비센터 소개 섹션. 건물 외벽의 카라반테일 간판 사진 위에 제목이 있고, 그 아래 SUPER BIG PLACE, RESTFUL UX PLACE, REPAIR SERVICE PLACE 세 장의 카드가 겹쳐 있다."><figcaption>메인 섹션 — 큰 사진 + 세 장의 카드</figcaption></figure>
+        <div><span class="tag">규모로 신뢰를</span><h3>사양표보다 ‘장소’를 먼저</h3><p>기획안은 상품 목록이 중심이었지만, 처음 보는 브랜드에 필요한 건 ‘실체가 있다’는 확신이라고 판단했습니다. 메인을 전시장·정비센터, 펜션·캠핑장, 모터홈, 베스트 카라반 네 장면으로 나누고, 각 장면은 와이드 사진 위에 ‘It’s ○○ PLACE’ 세 장의 카드가 겹치는 같은 구조로 반복해 길어도 리듬 있게 읽히도록 했습니다.</p></div>
+      </div>
+
+      <div class="dec rev">
+        <figure class="shot"><img src="../assets/work/caravantail/ct-showroom.webp" width="1600" height="1429" loading="lazy" alt="쇼룸 소개 화면. 어두운 전시장 사진 위에 노란 글씨로 국내 최초 아시아 최대 규모, 아래 메카닉센터 소개에 국내 최고 수준 카라반 전문 미캐닉과 시설 보유."><figcaption>쇼룸·메카닉센터 소개</figcaption></figure>
+        <div><span class="tag">구매 전 경험</span><h3>직접 와서 타 볼 수 있는 곳이라는 메시지</h3><p>쇼룸이 없던 시장에서 가장 큰 차별점은 ‘와서 보고 타 볼 수 있다’는 것이었습니다. 쇼룸과 메카닉센터를 어두운 실내 사진과 굵은 노란 헤드라인으로 강하게 대비시켜, 사이트를 보는 사람이 방문을 떠올리게 했습니다.</p></div>
+      </div>
+
+      <div class="dec">
+        <figure class="shot"><img src="../assets/work/caravantail/ct-brand.webp" width="1600" height="1597" loading="lazy" alt="엘디스 브랜드 소개 화면. 산과 호수를 배경으로 카라반들이 서 있는 상단 이미지, 모델 탭, 흰 카라반 이미지와 실내 사진."><figcaption>브랜드 소개 — 8개 브랜드가 같은 틀, 각자의 무드</figcaption></figure>
+        <div><span class="tag">공식 수입</span><h3>브랜드마다 한 페이지, 같은 틀</h3><p>엘디스·익스플로어·뷰캐니어·티큐브·하비·펜트·위네바고·로드쉽을 표 한 장이 아니라 각자의 페이지로 나눴습니다. 모델 탭과 실내 사진, 사양 표를 같은 순서로 두어 비교는 쉽게, 상단 비주얼과 한 줄 카피로 브랜드의 성격은 다르게 보이도록 했습니다.</p></div>
+      </div>
+
+      <div class="dec rev">
+        <div class="pair" style="grid-template-columns:1fr">
+          <figure class="shot"><img src="../assets/work/caravantail/ct-dealer.webp" width="1600" height="1261" loading="lazy" alt="대리점 소개 화면. 지역별 대리점이 지도와 함께 세로로 나열되고 각 지도 옆에 길 찾기 버튼이 있다."><figcaption>대리점 — 지역별 지도와 길 찾기</figcaption></figure>
+        </div>
+        <div><span class="tag">사후 관리</span><h3>‘가까운 곳에서 고칠 수 있다’를 지도로</h3><p>A/S 불안은 말보다 위치로 해소된다고 보고, 대리점을 지역별 지도 카드로 나열했습니다. 오너는 로그인 후 A/S 접수와 1:1 문의를 게시판처럼 남기고 처리 상태를 확인할 수 있습니다.</p></div>
+      </div>
+
+      <div class="dec">
+        <div class="pair" style="grid-template-columns:1fr">
+          <figure class="shot"><img src="../assets/work/caravantail/ct-plants.webp" width="1600" height="841" loading="lazy" alt="테일플란츠 소개 화면. 바다가 보이는 실내 사진 위에 노란 글씨로 카라반테일 오너스만을 위한 다양한 맞춤 혜택."><figcaption>테일플란츠 — 오너 전용 혜택</figcaption></figure>
+          <figure class="shot"><img src="../assets/work/caravantail/ct-reserve.webp" width="1600" height="1177" loading="lazy" alt="테일플란츠 예약 화면. 흰 달력과 오른쪽 검정 패널의 예약 정보, 빨간 예약 버튼."><figcaption>테일플란츠 예약 — 달력에서 바로</figcaption></figure>
+        </div>
+        <div><span class="tag">오너 커뮤니티</span><h3>산 뒤에도 돌아올 이유</h3><p>구매 후의 관계를 만들기 위해 오너 전용 공간 ‘테일플란츠’를 소개하고, 오너가 달력에서 바로 예약하도록 했습니다. 흰 달력과 검정 정보 패널, 빨간 행동 버튼은 사이트 전체에서 같은 규칙을 씁니다. 빨강은 ‘행동’에만 씁니다.</p></div>
+      </div>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">06 · Evolution</p>
+      <h2>사이트에서 상품으로, 상품에서 서비스로</h2>
+      <p class="sub">오픈 이후에도 같은 팀이 새 상품과 서비스를 만들 때마다 디자인을 맡았습니다.</p>
+      <ol class="tl">
+        <li><time>2017 – 2018.02</time><b>카라반테일 PC웹 구축</b><span>49개 화면, 8개 수입 브랜드 페이지, 오너 기능</span></li>
+        <li><time>2019.12 – 2020.01</time><b>경차 캠핑카 ‘로디’ 프로모션 · 사전계약 사이트</b><span>2020.02 자동차관리법 개정으로 승용 기반 캠핑카 제작이 가능해진 시점에 맞춘 출시 준비</span></li>
+        <li><time>2020.04</time><b>로디 홍보 사진 합성 · 꿈카 티저 페이지</b><span>원본 사진에 타이포와 빛을 합성한 출시 비주얼</span></li>
+        <li><time>2020.05 – 06</time><b>꿈카 캐릭터 5종 · 호스트 모집 페이지</b><span>캠핑카 오너가 차량을 공유해 수익을 얻는 구조를 설명</span></li>
+        <li><time>2020.05</time><b>2020 카라반테일 라인업 브로슈어</b><span>엘디스·펜트·티큐브 사양표와 본점 항공 사진</span></li>
+        <li><time>2021.01 – 02</time><b>꿈카 PC·모바일 리뉴얼 · 로디 브로슈어</b><span>앱 출시에 맞춰 ‘일상에서의 캠핑카 여행’으로 메시지 정리</span></li>
+      </ol>
+
+      <div class="ext">
+        <div>
+          <h3>로디 — 국내 첫 경차 캠핑카 <small style="font-size:13px;color:var(--ink3);font-weight:500">(출시 보도 기준)</small></h3>
+          <p>‘평일엔 출퇴근, 주말엔 캠핑’. 큰 캠핑카가 부담스러운 1–2인 고객을 위해 레이를 개조한 자체 상품입니다. 로고, 차량 데칼, 프로모션·사전계약 사이트, 브로슈어를 맡았습니다.</p>
+          <table class="mini"><tbody>
+            <tr><th>1톤 트럭 캠핑카</th><td>넓은 실내 · 대신 가격, 주차, 유지비 부담</td></tr>
+            <tr><th>견인형 카라반</th><td>숙박 공간이 넉넉함 · 대신 견인 면허, 보관 장소 필요</td></tr>
+            <tr><th>직접 꾸미는 차박</th><td>저렴함 · 대신 장비와 안전을 스스로 해결</td></tr>
+            <tr><th>로디</th><td><b>경차 혜택과 일상 주행, 카라반테일 대리점 출고·A/S</b></td></tr>
+          </tbody></table>
+        </div>
+        <div class="grid">
+          <figure class="shot"><img src="../assets/work/caravantail/lody-promo.webp" width="1600" height="925" loading="lazy" alt="로디 프로모션 사이트. 민트와 분홍 배경에 R U Ready? I'm LODY 타이포와 흰 레이 캠핑카."></figure>
+          <figure class="shot"><img src="../assets/work/caravantail/lody-preorder.webp" width="1600" height="925" loading="lazy" alt="로디 사전계약 사이트. 숲과 텐트 사진 위 로디 로고와 사전계약 신청 버튼."></figure>
+          <figure class="shot"><img src="../assets/work/caravantail/lody-original.webp" width="1200" height="675" loading="lazy" alt="원본 사진. 해 질 녘 갯벌 앞 도로에 선 작은 흰 캠핑카."><figcaption>원본</figcaption></figure>
+          <figure class="shot"><img src="../assets/work/caravantail/lody-composite.webp" width="1200" height="675" loading="lazy" alt="합성 결과. 같은 사진에 레이캠핑카 로디출시라는 금빛 입체 타이포와 노을빛이 더해졌다."><figcaption>합성 — 같은 사진, 출시의 장면으로</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="ext">
+        <div>
+          <h3>꿈카 — 캠핑카 렌트·셰어링</h3>
+          <p>캠핑카를 사지 않아도 떠날 수 있게, 그리고 오너는 쉬는 차로 수익을 얻게 연결한 서비스입니다. 티저, 캐릭터 5종, 호스트 모집 페이지, PC·모바일 리뉴얼을 맡았습니다.</p>
+          <table class="mini"><tbody>
+            <tr><th>지역 캠핑카 렌트 업체</th><td>바로 빌릴 수 있음 · 대신 보유 차량과 지역이 한정</td></tr>
+            <tr><th>개인 간 대여</th><td>저렴함 · 대신 자가용 유상 대여의 법적 문제와 보험 공백</td></tr>
+            <tr><th>캠핑장 카라반 숙박</th><td>간편함 · 대신 이동하는 여행은 불가</td></tr>
+            <tr><th>꿈카</th><td><b>호스트 차량으로 공급을 늘리고, 캐릭터로 처음 타는 사람의 부담을 낮춤</b></td></tr>
+          </tbody></table>
+        </div>
+        <div class="grid">
+          <figure class="shot"><img src="../assets/work/caravantail/kk-teaser.webp" width="1000" height="600" loading="lazy" alt="꿈카 티저. 밤하늘 아래 전구 줄과 모닥불, 캠핑카. 2020년 7월 누구나 캠핑카 여행의 꿈을 이룰 수 있는."></figure>
+          <figure class="shot"><img src="../assets/work/caravantail/kk-character.webp" width="1000" height="600" loading="lazy" alt="꿈카 프렌즈 캐릭터 다섯. 산, 불꽃, 너구리, 파란 도깨비, 빨간 새."></figure>
+          <figure class="shot"><img src="../assets/work/caravantail/kk-host.webp" width="1600" height="925" loading="lazy" alt="꿈카 호스트 모집 페이지. 줄지어 선 캠핑카와 돈다발 합성, 꿈카의 호스트가 되어 카쉐어링으로 부수입을 올려보세요."></figure>
+          <figure class="shot"><img src="../assets/work/caravantail/kk-renewal.webp" width="1600" height="925" loading="lazy" alt="꿈카 리뉴얼 PC웹. 캠핑카 여행의 시작 꿈카, 앱스토어 버튼과 웃는 여성 사진."></figure>
+        </div>
+      </div>
+    </div></section>
+
+    <section><div class="wrap">
+      <p class="eyebrow">07 · Result &amp; Role</p>
+      <h2>제안이 채택되고, 다음 일이 이어졌습니다</h2>
+      <p class="sub">수치로 공유받은 성과는 없습니다. 대신 제안한 해석이 대부분 채택되어 오픈까지 이어졌고, 같은 팀이 이후 4년 동안 새 상품과 서비스의 디자인을 계속 맡겼습니다.</p>
+      <div class="pair" style="margin-bottom:32px">
+        <figure class="shot"><img src="../assets/work/caravantail/ct-brochure.webp" width="1600" height="1129" loading="lazy" alt="2020 카라반테일 라인업 브로슈어. 왼쪽 빨간 면에 엘디스, 펜트, 티큐브 사양표, 오른쪽에 본점 건물 항공 사진과 2020 타이포."><figcaption>2020 라인업 브로슈어</figcaption></figure>
+        <figure class="shot"><img src="../assets/work/caravantail/lody-brochure.webp" width="1600" height="1711" loading="lazy" alt="로디 브로슈어 펼침면. 트림별 실내 사진, 수공예 가구, 사양 도면, 유채꽃밭의 로디."><figcaption>로디 브로슈어</figcaption></figure>
+      </div>
+      <div class="role">
+        <div><h3>설계와 디자인</h3><ul><li>카라반테일팀 미팅으로 니즈와 강조점 정리</li><li>기획안 기반 시안 + 제안 시안(총 3–4안) 제작</li><li>PC웹 49개 화면, 8개 브랜드 페이지 디자인</li><li>로디 로고·데칼, 꿈카 캐릭터 5종</li></ul></div>
+        <div><h3>비주얼과 설득</h3><ul><li>원본 소스가 없는 장면의 사실적 합성 이미지</li><li>카피 다듬기와 추가, 섹션 우선순위·비중 결정</li><li>‘문제 → 목표’로 제안 시안의 명분 정리</li><li>브로슈어·프로모션·티저로 브랜드 확장</li></ul></div>
+      </div>
+      <p class="note">화면 이미지는 당시 시안입니다. 법령 개정 시점은 공개 보도를 참고했습니다. 카라반테일·로디·꿈카와 각 카라반 브랜드는 해당 소유자의 상표입니다.</p>
+      <a class="back" href="../#highlights">포트폴리오로 돌아가기</a>
+    </div></section>
+  </main>
+  <footer><div class="wrap">© 2026 박영우 Park Young Woo</div></footer>
+</body>
+</html>

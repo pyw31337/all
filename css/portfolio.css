@@ -612,6 +612,7 @@ mark.hlm{color:var(--ink)}
 .pf--case .pf__shot{display:block;margin-top:var(--lds-sp-2, 8px);border-radius:var(--lds-r-lg, 16px);overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(16,24,40,.35)}
 .pf--case .pf__shot img{width:100%;height:auto;display:block;transition:transform .6s var(--ease)}
 .pf--case .pf__shot:hover img{transform:scale(1.02)}
+.pf--case:not(.pf--wide) .pf__shot img{aspect-ratio:16/10;object-fit:cover;object-position:top}
 .pf__cta{align-self:flex-start}
 .caps{margin:0 0 var(--lds-sp-6, 24px);padding:clamp(24px,3vw,36px);border-radius:var(--lds-r-xl, 24px);background:var(--card);border:1px solid var(--line)}
 .caps h3{margin:0 0 var(--lds-sp-5, 20px);font-size:clamp(20px,1.8vw,24px);font-weight:800;letter-spacing:-.03em}

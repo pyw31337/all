@@ -55,15 +55,15 @@ jobs:
           assert s.count('?v=20261211-3') == 2, s.count('?v=20261211-3')
           s = s.replace('?v=20261211-3', '?v=20261214-1')
           lines = [
-              '  // Works 전체 순서. 대표 3개(컬처플로우·렛츠뷰·렛츠캘린더)가 앞자리를 차지한다.',
-              "  const ORDER = ['culture', 'cctv', 'calendar', 'camp', 'art', 'music', 'news', 'people', 'asset', 'law', 'insu', 'hair', 'cart', 'pick', 'meat', 'limery', 'metro'];",
-              '  const rank = new Map(ORDER.map((id, i) => [id, i]));',
-              '  const sorted = [...PROJECTS].sort((a, b) =>',
-              '    (rank.get(a.id) ?? ORDER.length) - (rank.get(b.id) ?? ORDER.length));',
-              '  const featured = sorted.filter(p => p.featured);',
-              '  const others = sorted.filter(p => !p.featured);',
+              '// Works 전체 순서. 대표 3개(컬처플로우·렛츠뷰·렛츠캘린더)가 앞자리를 차지한다.',
+              "const ORDER = ['culture', 'cctv', 'calendar', 'camp', 'art', 'music', 'news', 'people', 'asset', 'law', 'insu', 'hair', 'cart', 'pick', 'meat', 'limery', 'metro'];",
+              'const rank = new Map(ORDER.map((id, i) => [id, i]));',
+              'const sorted = [...PROJECTS].sort((a, b) =>',
+              '  (rank.get(a.id) ?? ORDER.length) - (rank.get(b.id) ?? ORDER.length));',
+              'const featured = sorted.filter(p => p.featured);',
+              'const others = sorted.filter(p => !p.featured);',
           ]
-          s = sub1(r'  // 대표 3개 순서.*?\n  const others = [^\n]*\n',
+          s = sub1(r"const ORDER = \[.*?\];\nconst featured = .*?\nconst others = [^\n]*\n",
                    '\n'.join(lines) + '\n', s, 'ORDER block', re.S)
           write('js/portfolio.js', s)
 

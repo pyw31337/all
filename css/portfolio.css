@@ -739,3 +739,11 @@ mark.hlm{color:var(--ink)}
 .cmp__edge li{font-size:var(--lds-fs-sm, 13px);line-height:1.55;color:var(--ink);word-break:keep-all}
 .cmp__edge li::marker{color:var(--hl);font-weight:800}
 [data-theme=dark] .cmp__pro i{color:#4ade80}[data-theme=dark] .cmp__con i{color:#f87171}
+
+/* v22 · 코리아센터 케이스 묶음 */
+.proofs .pf--full{grid-column:1/-1}
+.kc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lds-sp-4, 16px)}
+.kc a{display:block;text-decoration:none;color:inherit}
+.kc img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:var(--lds-r-lg, 16px);border:1px solid var(--line);margin-bottom:var(--lds-sp-2, 8px)}
+.kc b{display:block;font-size:var(--lds-fs-body, 15px)}.kc span{font-size:var(--lds-fs-sm, 13px);color:var(--ink2)}
+@media (max-width:640px){.kc{grid-template-columns:1fr}}

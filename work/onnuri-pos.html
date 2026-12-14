@@ -71,6 +71,16 @@
     footer{padding:var(--lds-sp-10, 40px) 0 var(--lds-sp-16, 64px);color:var(--ink3);font-size:var(--lds-fs-sm, 13px)}
     @media (max-width:860px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dec,.dec.rev{grid-template-columns:1fr}.dec.rev .shot{order:0}}
     @media (max-width:560px){.meta,.pains,.steps,.pair,.role{grid-template-columns:1fr}.trio{grid-template-columns:1fr}}
+    .cmpt{width:100%;border-collapse:collapse;font-size:var(--lds-fs-body, 15px)}
+    .cmpt th,.cmpt td{text-align:left;vertical-align:top;padding:var(--lds-sp-4, 16px) var(--lds-sp-3, 12px);border-bottom:1px solid var(--line)}
+    .cmpt thead th{font-size:var(--lds-fs-caption, 12px);color:var(--ink3);letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+    .cmpt tbody th{font-weight:700;width:24%}.cmpt td{color:var(--ink2)}
+    .cmpt tr.us{background:var(--brand-50)}.cmpt tr.us th{color:var(--brand)}
+    .tw{overflow-x:auto;border-radius:var(--lds-r-lg, 16px)}
+    .edge{list-style:none;margin:var(--lds-sp-6, 24px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lds-sp-3, 12px)}
+    .edge li{padding:var(--lds-sp-4, 16px) var(--lds-sp-5, 20px);border-radius:var(--lds-r-lg, 16px);border:1px solid var(--line);background:var(--card);font-size:var(--lds-fs-body, 15px)}
+    .edge li b{display:block;color:var(--brand)}
+    @media (max-width:760px){.edge{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -110,13 +120,35 @@
       <p class="quote">여기에 더해, 기존 POS는 온누리 브랜드가 잘 드러나지 않아 가맹 약국의 만족도가 낮다는 의견이 있었습니다. 목표는 <b>쓰기 쉬운 화면</b>과 <b>온누리다운 화면</b>을 동시에 만드는 것이었습니다.</p>
     </div></section>
 
+
     <section><div class="wrap">
-      <p class="eyebrow">02 · Process</p>
+      <p class="eyebrow">02 · Landscape</p>
+      <h2>기능은 비슷했고, 얼굴이 없었습니다</h2>
+      <p class="sub">공개된 약국 소프트웨어와 POS를 살펴봤습니다. 기능은 대동소이했고, 장비와 사용 환경 때문에 대부분 투박한 화면이었습니다. 그래서 차별점은 기능 목록이 아니라 <b>흐름과 아이덴티티</b>에서 찾았습니다.</p>
+      <div class="tw"><table class="cmpt">
+        <thead><tr><th>유사 제품</th><th>장점</th><th>아쉬운 점</th></tr></thead>
+        <tbody>
+          <tr><th>약사회 청구 SW<br><small>PharmIT3000 · PM+20</small></th><td>무료, 가장 많은 약국이 사용(2025년 약 43.5%)</td><td>처방 청구 중심이라 일반약 판매·POS는 별도 프로그램과 오가야 함</td></tr>
+          <tr><th>유비케어 유팜</th><td>결제단말·키오스크·자동조제기까지 묶은 라인업, 모바일 경영 통계(약 34.6%)</td><td>기능이 넓은 만큼 화면이 촘촘하고, 약국 체인의 브랜드를 담을 여지가 없음</td></tr>
+          <tr><th>이디비 이팜</th><td>청구 SW로 점유율을 늘려 온 대안(약 10.6%)</td><td>공개된 POS 정보가 적고, 체인 단위의 화면 경험을 다루지 않음</td></tr>
+          <tr><th>범용 매장 POS</th><td>저렴하고 익숙한 결제 흐름</td><td>처방조제 연동이 없어 이중 입력, 약국 업무 용어와 맞지 않음</td></tr>
+          <tr class="us"><th>온누리 안드로이드 POS</th><td>처방·일반을 한 목록에, 약사·고객 두 화면, 온누리 브랜드 컬러</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="edge">
+        <li><b>한 흐름</b>처방조제를 판매 목록으로 불러와 이중 입력 제거</li>
+        <li><b>두 화면</b>약사가 말로 하던 설명을 고객용 화면이 대신</li>
+        <li><b>온누리다움</b>가맹 약국이 ‘우리 POS’라고 느끼는 브랜드 화면</li>
+      </ul>
+      <p class="note">점유율은 약국 청구 SW 기준, 데일리팜 2025년 보도를 참고했습니다.</p>
+    </div></section>
+    <section><div class="wrap">
+      <p class="eyebrow">03 · Process</p>
       <h2>문제 파악부터 배포까지</h2>
-      <p class="sub">한 번에 완성하지 않고, 15차에 걸쳐 화면을 넓혀 가며 다듬었습니다.</p>
+      <p class="sub">1차에서 방향(2안)을 정한 뒤 큰 틀은 유지하고, 2–15차는 개발에 필요한 화면을 넓혀 가며 다듬었습니다.</p>
       <ol class="steps">
         <li><b>문제 파악</b><span>온누리 담당자 미팅으로 현장의 불편과 브랜드 요구를 정리</span></li>
-        <li><b>시안 탐색</b><span>온누리 로고 컬러를 축으로 서로 다른 방향의 시안을 제안</span></li>
+        <li><b>시안 탐색</b><span>온누리 로고 컬러를 축으로 1·2·3안을 제안, 2안 채택</span></li>
         <li><b>구조 설계</b><span>판매·처방·단축키·고객·판매내역을 한 화면 구조로</span></li>
         <li><b>화면 확장</b><span>판매관리부터 경영정보, 결제 실패, 원격지원까지 15차</span></li>
         <li><b>디자인 검수</b><span>개발 결과물을 시안·디자인 시스템과 대조해 수정 요청</span></li>
@@ -128,13 +160,13 @@
     </div></section>
 
     <section><div class="wrap">
-      <p class="eyebrow">03 · Design decisions</p>
+      <p class="eyebrow">04 · Design decisions</p>
       <h2>왜 이렇게 설계했는가</h2>
       <p class="sub">요소마다 현장의 이유가 있습니다.</p>
 
       <div class="dec">
         <figure class="shot"><img src="../assets/work/onnuri/pos-explore.webp" width="1280" height="800" loading="lazy" alt="1차 탐색 시안. 보라와 분홍 그라디언트 배경에 왼쪽 세로 내비게이션을 둔 다른 방향의 POS 화면."><figcaption>1차 탐색 시안 중 하나 — 다른 방향을 함께 비교</figcaption></figure>
-        <div><span class="tag">아이덴티티</span><h3>온누리 블루를 축으로, 여러 방향을 비교</h3><p>로고 컬러를 메인으로 서로 다른 레이아웃과 색 운용의 시안을 함께 제안했습니다. 최종안은 브랜드 블루를 화면의 틀로 쓰고, 결제 버튼과 합계처럼 행동이 필요한 곳에만 다른 색을 주어 시선이 갈 곳을 정했습니다.</p></div>
+        <div><span class="tag">아이덴티티</span><h3>온누리 블루를 축으로, 여러 방향을 비교</h3><p>로고 컬러를 메인으로 서로 다른 레이아웃과 색 운용의 시안을 함께 제안했습니다. 1차 1·2·3안 중 채택된 2안은 브랜드 블루를 화면의 틀로 쓰고, 결제 버튼과 합계처럼 행동이 필요한 곳에만 다른 색을 주어 시선이 갈 곳을 정했습니다.</p></div>
       </div>
 
       <div class="dec rev">
@@ -163,7 +195,7 @@
     </div></section>
 
     <section><div class="wrap">
-      <p class="eyebrow">04 · Result</p>
+      <p class="eyebrow">05 · Result</p>
       <h2>실제 약국의 투약대로</h2>
       <p class="sub">디자인은 개발 결과물을 시안과 디자인 시스템에 대조하는 검수를 거쳐 실제 온누리 약국 POS로 배포되었고, 가맹 약국 영업에 쓰이는 브로슈어까지 이어졌습니다.</p>
       <div class="pair">
@@ -173,7 +205,7 @@
     </div></section>
 
     <section><div class="wrap">
-      <p class="eyebrow">05 · My role</p>
+      <p class="eyebrow">06 · My role</p>
       <h2>제가 한 일</h2>
       <div class="role">
         <div><h3>설계와 디자인</h3><ul><li>온누리 담당자 미팅으로 문제 정의</li><li>온누리 로고 컬러 기반 시안 탐색과 제안</li><li>약사용 화면 구조와 전 화면 UI (15차)</li><li>고객용 보조 화면, 아이콘, 앱 아이콘, 대기화면</li></ul></div>

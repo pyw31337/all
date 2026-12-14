@@ -1,0 +1,137 @@
+name: fix-onnuri-image-corners
+
+on:
+  push:
+    branches: [fix/onnuri-image-corners]
+    paths: [".github/workflows/fix-onnuri-image-corners.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/onnuri-image-corners
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet Pillow
+      - name: Replace black corners outside rounded figure images with white
+        run: |
+          python3 - <<'PY'
+          import math, os
+          from collections import deque
+          from pathlib import Path
+          from PIL import Image
+
+          THRESH = 48  # near-black core of the corner background
+
+          def near_black(px):
+              return max(px) <= THRESH
+
+          total_changed_files = 0
+          for path in sorted(Path("assets/work/onnuri").glob("*.webp")):
+              img = Image.open(path).convert("RGB")
+              W, H = img.size
+              px = img.load()
+              before = path.stat().st_size
+              corners = [
+                  ("TL", 0, 0, 1, 1),
+                  ("TR", W - 1, 0, -1, 1),
+                  ("BL", 0, H - 1, 1, -1),
+                  ("BR", W - 1, H - 1, -1, -1),
+              ]
+              changed = 0
+              notes = []
+              for name, cx, cy, sx, sy in corners:
+                  corner_px = px[cx, cy]
+                  if not near_black(corner_px):
+                      notes.append(f"{name}=skip{corner_px}")
+                      continue
+                  # Flood fill the near-black region connected to this corner,
+                  # in local (u, v) coordinates measured inward from the corner.
+                  seen = {(0, 0)}
+                  q = deque([(0, 0)])
+                  while q:
+                      u, v = q.popleft()
+                      for du, dv in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                          nu, nv = u + du, v + dv
+                          if nu < 0 or nv < 0 or nu >= W or nv >= H or (nu, nv) in seen:
+                              continue
+                          if near_black(px[cx + sx * nu, cy + sy * nv]):
+                              seen.add((nu, nv))
+                              q.append((nu, nv))
+                  umax = max(u for u, v in seen)
+                  vmax = max(v for u, v in seen)
+                  if umax > 160 or vmax > 160 or len(seen) > 20000:
+                      notes.append(f"{name}=skip-too-large flood={len(seen)} bbox={umax}x{vmax}")
+                      continue
+                  # Fit the rounded-corner radius to the flood mask shape.
+                  best = None
+                  r = 2.0
+                  while r <= 120.0:
+                      err = 0
+                      for u in range(umax + 4):
+                          for v in range(vmax + 4):
+                              pu, pv = u + 0.5, v + 0.5
+                              outside = pu < r and pv < r and (pu - r) ** 2 + (pv - r) ** 2 > r * r
+                              if outside != ((u, v) in seen):
+                                  err += 1
+                      if best is None or err < best[1]:
+                          best = (r, err)
+                      r += 0.5
+                  radius, err = best
+                  if 4 <= radius <= 80 and abs(umax - vmax) <= 4 and err <= max(24, 0.2 * len(seen)):
+                      # Composite over white, un-blending edge pixels that were
+                      # anti-aliased against black: out = orig + (1 - coverage) * 255.
+                      lim = int(math.ceil(radius)) + 2
+                      for u in range(lim + 1):
+                          for v in range(lim + 1):
+                              inside = 0
+                              for i in range(8):
+                                  for j in range(8):
+                                      pu = u + (i + 0.5) / 8
+                                      pv = v + (j + 0.5) / 8
+                                      if pu >= radius or pv >= radius or (pu - radius) ** 2 + (pv - radius) ** 2 <= radius * radius:
+                                          inside += 1
+                              a = inside / 64
+                              if a < 1:
+                                  x, y = cx + sx * u, cy + sy * v
+                                  old = px[x, y]
+                                  px[x, y] = tuple(min(255, c + round((1 - a) * 255)) for c in old)
+                                  changed += 1
+                      notes.append(f"{name}=r{radius} flood={len(seen)} bbox={umax}x{vmax} fiterr={err}")
+                  else:
+                      for u, v in seen:
+                          px[cx + sx * u, cy + sy * v] = (255, 255, 255)
+                          changed += 1
+                      notes.append(f"{name}=flood-only r{radius} flood={len(seen)} bbox={umax}x{vmax} fiterr={err}")
+              if changed:
+                  img.save(path, "WEBP", quality=90, method=6)
+                  total_changed_files += 1
+                  check = Image.open(path).convert("RGB")
+                  cpx = [check.getpixel((0, 0)), check.getpixel((W - 1, 0)), check.getpixel((0, H - 1)), check.getpixel((W - 1, H - 1))]
+                  print(f"{path} {W}x{H} {before}->{path.stat().st_size}B changed_px={changed} corners_after={cpx} " + " ".join(notes), flush=True)
+              else:
+                  print(f"{path} {W}x{H} unchanged " + " ".join(notes), flush=True)
+          print(f"changed_files={total_changed_files}")
+          if total_changed_files == 0:
+              raise SystemExit("no image was changed")
+          PY
+      - name: Commit transformed images and remove this one-off workflow
+        run: |
+          if git diff --quiet -- assets/work/onnuri; then
+            echo "No image changes to commit" >&2
+            exit 1
+          fi
+          rm .github/workflows/fix-onnuri-image-corners.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/work/onnuri .github/workflows/fix-onnuri-image-corners.yml
+          git diff --cached --stat
+          git commit -m "fix(work): 온누리 POS figure 이미지 모서리 검은 배경을 흰색으로 교체"
+          git push origin HEAD:fix/onnuri-image-corners

@@ -176,7 +176,7 @@ $('#others').innerHTML = others.map((p, i) => `
   /* [from, to, label, solid = data feed, label x, label y] */
   const E = [['limery', 'calendar', '범위를 소모임으로 축소', 1, 235, 116], ['culture', 'calendar', '주변 행사', 1, 470, 116], ['culture', 'camp', '지역 행사', 1, 705, 116],
     ['news', 'people', '오늘의 보도', 1, 235, 256], ['calendar', 'news', '시간축 설계', 0, 407, 135], ['cctv', 'camp', '교통·날씨 맥락', 0, 874, 135]];
-  let s = `<svg viewBox="0 0 940 640" aria-label="전체 서비스 관계도. 컬처플로우가 렛츠 캘린더와 렛츠 캠핑에, 렛츠뉴스가 렛츠피플에 데이터를 보내고, 라임리에서 렛츠 캘린더가 시작됐습니다. 모든 공개 서비스는 렛츠허브에서 검색하고 점검합니다." role="img">`;
+  let s = `<svg viewBox="0 0 940 640" aria-label="전체 서비스 관계도. 컬처플로우가 렛츠 캘린더와 렛츠 캠핑에, 렛츠뉴스가 렛츠피플에 데이터를 보내고, 라임리에서 렛츠 캘린더가 시작됐습니다. 모든 서비스를 직접 기획, 디자인, 운영합니다." role="img">`;
   const hubY = 330;
   Object.values(N).forEach(([x, y]) => { if (y > 100) s += `<line class="l-link" x1="${x}" y1="${y < hubY ? y + 34 : hubY + 32}" x2="${x}" y2="${y < hubY ? hubY - 32 : y - 34}"/>`; });
   E.forEach(([a, b, t, solid, lx, ly], i) => {
@@ -184,9 +184,9 @@ $('#others').innerHTML = others.map((p, i) => `
     s += `<path class="l-edge ${solid ? '' : 'is-dashed'}" style="--d:${i * .2}s" d="M${x1},${y1} L${x2},${y2}"/>`;
     s += `<text class="l-label" x="${lx}" y="${ly}">${t}</text>`;
   });
-  s += `<g class="l-node bus"><rect x="24" y="${hubY - 32}" width="892" height="64" rx="32"/><text x="470" y="${hubY - 1}">렛츠허브</text><text class="e" x="470" y="${hubY + 19}">전체 서비스 통합 검색 · 상태 점검</text></g>`;
+  s += `<g class="l-node bus"><rect x="24" y="${hubY - 32}" width="892" height="64" rx="32"/><text x="470" y="${hubY - 1}">기획 · 디자인 · 운영</text><text class="e" x="470" y="${hubY + 19}">모든 서비스를 직접 맡습니다</text></g>`;
   Object.values(N).forEach(([x, y, t, e, k, w]) => { s += `<g class="l-node ${k}"><rect x="${x - w / 2}" y="${y - 34}" width="${w}" height="68" rx="34"/><text x="${x}" y="${y - 2}">${t}</text><text class="e" x="${x}" y="${y + 18}">${e}</text></g>`; });
-  s += `<text class="l-label" x="470" y="628">실선 데이터 연동 · 점선 설계와 맥락 · 옅은 선 렛츠허브 점검</text>`;
+  s += `<text class="l-label" x="470" y="628">실선 데이터 연동 · 점선 설계와 맥락 · 옅은 선 직접 운영</text>`;
   el.innerHTML = s + '</svg>';
 })();
 

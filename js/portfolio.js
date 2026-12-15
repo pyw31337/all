@@ -155,23 +155,38 @@ $('#others').innerHTML = others.map((p, i) => `
 (function lineage() {
   const el = $('#lineage'); if (!el) return;
   const N = {
-    limery: [110, 110, '라임리', 'Limery · archived', 'ghost'],
-    calendar: [470, 110, '렛츠 캘린더', "Let's Calendar", 'key'],
-    culture: [470, 300, '컬처플로우', 'Culture Flow · hub', 'hub'],
-    camp: [830, 300, '렛츠 캠핑', "Let's Camp", ''],
-    cctv: [830, 110, '렛츠 뷰', "Let's View", ''],
-    pick: [110, 300, '렛츠 픽', "Let's Pick", 'tool'],
-    hair: [830, 470, '렛츠 헤어', "Let's Hair", 'tool'],
-    news: [110, 470, '뉴스보드', 'NewsBoard · beta', ''],
+    limery: [118, 60, '라임리', 'Limery · archived', 'ghost', 188],
+    calendar: [353, 60, '렛츠 캘린더', "Let's Calendar", 'key', 188],
+    culture: [588, 60, '컬처플로우', 'Culture Flow', 'hub', 188],
+    camp: [823, 60, '렛츠 캠핑', "Let's Camp", '', 188],
+    people: [118, 200, '렛츠피플', "Let's People", '', 188],
+    news: [353, 200, '렛츠뉴스', "Let's News", '', 188],
+    metro: [588, 200, '렛츠메트로', "Let's Metro", '', 188],
+    cctv: [823, 200, '렛츠 뷰', "Let's View", '', 188],
+    law: [94, 450, '렛츠로', "Let's Law", '', 164],
+    insu: [282, 450, '렛츠인슈', "Let's Insu", '', 164],
+    asset: [470, 450, '렛츠에셋', "Let's Asset", '', 164],
+    cart: [658, 450, '렛츠카트', "Let's Cart", '', 164],
+    meat: [846, 450, '렛츠미트', "Let's Meat", '', 164],
+    art: [188, 560, '렛츠아트', "Let's Art", '', 164],
+    music: [376, 560, '렛츠뮤직', "Let's Music", '', 164],
+    hair: [564, 560, '렛츠 헤어', "Let's Hair", 'tool', 164],
+    pick: [752, 560, '렛츠 픽', "Let's Pick", 'tool', 164],
   };
-  const E = [['limery', 'calendar', '범위를 소모임으로 축소', 1], ['culture', 'calendar', '주변 행사', 1], ['culture', 'camp', '지역 행사', 1], ['cctv', 'camp', '교통·날씨 맥락', 0], ['calendar', 'news', '시간축 설계', 0]];
-  let s = `<svg viewBox="0 0 940 560" aria-label="라임리에서 렛츠 캘린더로, 컬처플로우가 렛츠 캘린더와 렛츠 캠핑에 연동되고, 렛츠 캘린더의 시간축 설계가 뉴스보드로 이어지는 서비스 관계도" role="img">`;
-  E.forEach(([a, b, t, solid], i) => {
+  /* [from, to, label, solid = data feed, label x, label y] */
+  const E = [['limery', 'calendar', '범위를 소모임으로 축소', 1, 235, 116], ['culture', 'calendar', '주변 행사', 1, 470, 116], ['culture', 'camp', '지역 행사', 1, 705, 116],
+    ['news', 'people', '오늘의 보도', 1, 235, 256], ['calendar', 'news', '시간축 설계', 0, 407, 135], ['cctv', 'camp', '교통·날씨 맥락', 0, 874, 135]];
+  let s = `<svg viewBox="0 0 940 640" aria-label="전체 서비스 관계도. 컬처플로우가 렛츠 캘린더와 렛츠 캠핑에, 렛츠뉴스가 렛츠피플에 데이터를 보내고, 라임리에서 렛츠 캘린더가 시작됐습니다. 모든 공개 서비스는 렛츠허브에서 검색하고 점검합니다." role="img">`;
+  const hubY = 330;
+  Object.values(N).forEach(([x, y]) => { if (y > 100) s += `<line class="l-link" x1="${x}" y1="${y < hubY ? y + 34 : hubY + 32}" x2="${x}" y2="${y < hubY ? hubY - 32 : y - 34}"/>`; });
+  E.forEach(([a, b, t, solid, lx, ly], i) => {
     const [x1, y1] = N[a], [x2, y2] = N[b];
-    s += `<path class="l-edge ${solid ? '' : 'is-dashed'}" style="--d:${i * .2}s" d="M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}"/>`;
-    s += `<text class="l-label" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 12}">${t}</text>`;
+    s += `<path class="l-edge ${solid ? '' : 'is-dashed'}" style="--d:${i * .2}s" d="M${x1},${y1} L${x2},${y2}"/>`;
+    s += `<text class="l-label" x="${lx}" y="${ly}">${t}</text>`;
   });
-  Object.values(N).forEach(([x, y, t, e, k]) => { s += `<g class="l-node ${k}"><rect x="${x - 95}" y="${y - 34}" width="190" height="68" rx="34"/><text x="${x}" y="${y - 2}">${t}</text><text class="e" x="${x}" y="${y + 18}">${e}</text></g>`; });
+  s += `<g class="l-node bus"><rect x="24" y="${hubY - 32}" width="892" height="64" rx="32"/><text x="470" y="${hubY - 1}">렛츠허브</text><text class="e" x="470" y="${hubY + 19}">전체 서비스 통합 검색 · 상태 점검</text></g>`;
+  Object.values(N).forEach(([x, y, t, e, k, w]) => { s += `<g class="l-node ${k}"><rect x="${x - w / 2}" y="${y - 34}" width="${w}" height="68" rx="34"/><text x="${x}" y="${y - 2}">${t}</text><text class="e" x="${x}" y="${y + 18}">${e}</text></g>`; });
+  s += `<text class="l-label" x="470" y="628">실선 데이터 연동 · 점선 설계와 맥락 · 옅은 선 렛츠허브 점검</text>`;
   el.innerHTML = s + '</svg>';
 })();
 

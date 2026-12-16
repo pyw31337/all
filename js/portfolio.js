@@ -1,4 +1,4 @@
-import { PROJECTS } from '../data/projects.js?v=20261214-1';
+import { PROJECTS } from '../data/projects.js?v=20261217-1';
 import { COMPARE } from '../data/compare.js?v=20261214-1';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -75,7 +75,7 @@ $('#featured').innerHTML = featured.map((p, i) => `
 $('#others').innerHTML = others.map((p, i) => `
   <article class="op reveal ${p.status === 'archived' ? 'is-archived' : ''}" style="--accent:${esc('var(--brand)')}">
     <div class="op__shot">${p.screenshot ? `<img src="${esc(p.screenshot)}" alt="${esc(p.title)} 서비스 화면" loading="lazy" decoding="async">` : `<div class="op__ph" aria-hidden="true"><span>${esc(p.titleEn || p.title)}</span></div>`}
-      ${p.status === 'archived' ? `<span class="badge">Archived · ${esc(p.badge || '')}</span>` : ''}${p.status === 'beta' ? `<span class="badge badge--beta">${esc(p.statusLabel || 'Beta')} · ${esc(p.badge || '')}</span>` : ''}</div>
+      ${p.status === 'archived' ? `<span class="badge">Archived · ${esc(p.badge || '')}</span>` : ''}${p.status === 'beta' || p.status === 'paused' ? `<span class="badge badge--${p.status}">${esc(p.statusLabel || 'Beta')} · ${esc(p.badge || '')}</span>` : ''}</div>
     <div class="op__body"><span class="fp__no op__no">05-${featured.length + i + 1}</span>${head(p)}${rows(p)}${cmp(p)}${links(p)}</div>
   </article>`).join('');
 

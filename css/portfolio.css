@@ -570,6 +570,7 @@ mark.hlm{color:var(--ink)}
 .duo__out .ic{width:22px;height:22px}
 .prin__quote{margin-top:clamp(56px,7vw,96px)}
 .badge--beta{background:var(--hl);color:#fff}
+.badge--paused{background:var(--ink3);color:#fff}
 
 @media (max-width:1100px){.pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){

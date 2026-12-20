@@ -19,7 +19,7 @@ export function stage(onBuild) {
   host.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; at(e); S.onDown && S.onDown(e); });
   
   let rz, lw = 0; new ResizeObserver(() => { if (Math.abs(host.clientWidth - lw) < 2 && S.W) { if (Math.abs(host.clientHeight - S.H) < 120) return; } lw = host.clientWidth; clearTimeout(rz); rz = setTimeout(size, 150); }).observe(host);
-  new IntersectionObserver(es => { S.vis = es[0].isIntersecting; if (S.vis && S.wake) S.wake(); }, { rootMargin: '40px' }).observe(host);
+  new IntersectionObserver(es => { S.vis = es[0].isIntersecting; if (S.vis) { if (!S.W || !S.H) size(); if (S.wake) S.wake(); } }, { rootMargin: '40px' }).observe(host);
   S.start = size; return S;
 }
 // pointer with ghost path when idle
@@ -38,7 +38,7 @@ function drawBg(S) {
   c.stroke(); c.fillStyle = 'rgba(31,58,138,.4)'; c.font = '8px ui-monospace,Menlo,monospace';
   for (let x = R.x, i = 0; x <= R.x + R.w; x += g * 5, i++) c.fillText(String(i * 50).padStart(3, '0'), x + 2, R.y - 22);
 }
-export const bg = S => S.ctx.drawImage(S.bg, 0, 0, S.W, S.H);
+export const bg = S => { if (S.bg.width > 0 && S.bg.height > 0 && S.W > 0 && S.H > 0) S.ctx.drawImage(S.bg, 0, 0, S.W, S.H); };
 export function sample(d, n, sc, ox, oy) {
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
   const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.append(p); document.body.append(svg);

@@ -51,7 +51,7 @@ const DOC_HTML = `
           <table class="doc-tbl doc-tbl--career">
             <thead><tr><th>기간</th><th>회사</th><th>직위</th><th>주요 업무</th></tr></thead>
             <tbody>
-              <tr><td data-l="기간">2022.12 – 재직 중 (2026.12 퇴직 예정)</td><th scope="row" data-l="회사">크레소티</th><td data-l="직위">개발기획부 · 책임매니저</td><td data-l="주요 업무">온누리 약국 POS UI 디자인·납품, 셀메드 쇼핑몰, 신규 그룹웨어 통합 설계</td></tr>
+              <tr><td data-l="기간">2022.12 – 재직 중</td><th scope="row" data-l="회사">크레소티</th><td data-l="직위">개발기획부 · 책임매니저</td><td data-l="주요 업무">온누리 약국 POS UI 디자인·납품, 셀메드 쇼핑몰, 신규 그룹웨어 통합 설계</td></tr>
               <tr><td data-l="기간">2012.02 – 2022.11</td><th scope="row" data-l="회사">코리아센터</th><td data-l="직위">디자인UX본부 · 과장(팀장)</td><td data-l="주요 업무">몰테일 등 커머스 서비스 UI/UX, 신규 서비스 구축</td></tr>
               <tr><td data-l="기간">2010.07 – 2012.01</td><th scope="row" data-l="회사">아트서비스</th><td data-l="직위">디자인팀 · 사원</td><td data-l="주요 업무">영화 홍보용 인터랙티브 광고</td></tr>
               <tr><td data-l="기간">2010.03 – 2010.07</td><th scope="row" data-l="회사">대대에프씨(대대푸드원)</th><td data-l="직위">디자인팀 · 사원</td><td data-l="주요 업무">프랜차이즈 브랜드 마케팅 디자인</td></tr>

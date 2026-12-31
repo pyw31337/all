@@ -265,6 +265,8 @@
 - 정의되지 않은 추가 필드는 `ext`로 옮긴다. 이름이 겹치면 `_legacy` 접미사를 붙여 두 값을 모두 보존한다.
 - 이름이나 소유 서비스를 알 수 없는 항목만 집계에서 제외하고 `skipped`에 집계한다.
 - `resolved`와 `rejected` 항목은 소유 서비스의 미해결 `items`와 미해결 지표에서 제외하고, 소유자별 파일의 `closed_items`에 보존한다.
+- 소비 서비스는 해결된 항목을 자기 `missing-queue.json`의 `items`에 `status: resolved`로 남긴다. `reason`은 원래 사유를 유지하고, 연결 대상 ID는 `ext.target_id`, 해결 시각은 `ext.resolved_at`(ISO 8601, KST)에 기록한다. 해결 후 30일이 지난 항목은 생성기가 지워도 된다.
+- 소비 서비스 빌드는 소유 원장이나 redirects를 읽지 못해도 배포를 멈추지 않는다. 마지막으로 성공한 연결 결과를 그대로 유지하고, 큐 재분류를 건너뛰며 경고만 남긴다.
 - 허브가 여러 서비스의 같은 참조를 병합한 `lets/data/gap-queue/by-owner/<owner>.json`은 기존 병합 필드(`source_services`, `context_urls`)를 유지한다. 병합 항목의 대표 `id`는 출처 서비스 이름순으로 첫 번째 원본 항목의 `id`이며, 각 원본 항목의 `id`·상태·사유·추가 정보는 `ext.source_items`에 남는다. 후보는 중복 없이 합친다.
 - GitHub Pages에 큐 파일이 없으면(404) 해당 공개 저장소 `main` 브랜치의 `data/missing-queue.json`을 읽는다. 둘 다 없으면 기존처럼 0건으로 처리한다.
 

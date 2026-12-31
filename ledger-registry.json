@@ -11,7 +11,7 @@
     "transport": "static_github_pages_json",
     "index_convention": "/<repo>/ledger/index.json",
     "name_shard_convention": "/<repo>/ledger/name-shards/{hh}.json",
-    "name_shard_hash": "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex"
+    "name_shard_hash": "NFKC -> lowercase -> trim -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex"
   },
   "gap_loop": {
     "consumer_queue_path": "data/missing-queue.json",
@@ -38,7 +38,7 @@
         "ext"
       ],
       "schema": "lets.missing_queue.v1",
-      "id_rule": "sha1(UTF-8 \"service|kind|normalized name\") first 12 lowercase hex chars; normalized name = NFKC -> lowercase -> trim -> collapse whitespace",
+      "id_rule": "sha1(UTF-8 \"service|kind|normalized name\") first 12 lowercase hex chars; normalized name = NFKC -> lowercase -> trim -> collapse whitespace; metro_station additionally strips one trailing 역",
       "status_enum": [
         "open",
         "resolved",
@@ -55,7 +55,13 @@
         "candidates"
       ],
       "additional_fields_container": "ext",
-      "legacy_policy": "warn_and_normalize"
+      "legacy_policy": "warn_and_normalize",
+      "kind_normalization": {
+        "metro_station": "NFKC -> lowercase -> trim -> collapse whitespace -> remove one trailing 역"
+      },
+      "stale_rule": "exactly one owner ledger target with the same normalized name and an ID different from raw_id",
+      "ambiguous_rule": "two or more distinct owner ledger targets with the same normalized name; record all in candidates",
+      "nonstandard_cause_field": "ext.cause"
     },
     "cadence": {
       "consumer_emit": "on_ingest_or_build",
@@ -652,16 +658,21 @@
     "metro_station": {
       "owner": "metro",
       "label": "지하철역·편의시설",
-      "id_pattern": "^[A-Za-z0-9_-]+$",
+      "id_pattern": "^st-[0-9a-f]{16}$",
       "landing_url": "metro/?station={id}",
       "fallback_url": "metro/",
       "ledger_index_url": "metro/ledger/index.json",
       "name_shard_url": "metro/ledger/name-shards/station/{shard}.json",
-      "status": "proposed_new_v2",
+      "status": "published",
       "official_sources": [
         "서울교통공사",
         "국토부 철도산업정보센터"
-      ]
+      ],
+      "name_fields": [
+        "source_id",
+        "label"
+      ],
+      "geo_url": "metro/ledger/geo/metro_station.json"
     },
     "cart_product": {
       "owner": "cart",

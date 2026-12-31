@@ -68,7 +68,7 @@
    ```
 2. **256-버킷 이름→ID 해석 샤드:** `https://pyw31337.github.io/<repo>/ledger/name-shards/<kind>/{hh}.json`
    - **해시 규칙 (기존 `lets-entity.js` v1과 100% 동일):**
-     `NFKC 정규화 → 소문자 → 연속 공백 1칸 정리 → h = (h * 31 + codePoint) % 256 → 2자리 소문자 16진수(00~ff)`
+     `NFKC 정규화 → 소문자 → 앞뒤 공백 제거(trim) → 연속 공백 1칸 정리 → h = (h * 31 + codePoint) % 256 → 2자리 소문자 16진수(00~ff)`
    - **샤드 레코드 포맷:**
      ```json
      {
@@ -80,6 +80,20 @@
      - 후보 **정확히 1건** → 캐노니컬 상세 URL로 즉시 링크
      - 후보 **2건 이상(동명이인·동명 법령)** → 절대 첫 후보로 꽂지 않고 `fallback_url`(검색·목록)로 랜딩
      - 후보 **0건(미등록)** → 평문 유지 + **갭 큐(`missing-queue.json`)에 자동 기록**
+
+#### 3.1.1 공통 이름 정규화와 지하철역 규칙
+
+기본 이름 정규화는 다음 순서로 수행한다: **NFKC → 소문자(lowercase) → 앞뒤 공백 제거(trim) → 연속 공백을 일반 공백 한 칸으로 정리(collapse whitespace)**. 이름 샤드, 누락 큐 병합, 누락 큐 `id` 계산에 모두 사용한다. `calendar/scripts/missing-queue.mjs`와 `lets/scripts/gap_queue.py`는 같은 규칙을 사용하며, 공백 문자 집합도 JavaScript와 맞춘다(U+FEFF는 공백으로 처리하고 U+0085는 공백으로 처리하지 않는다).
+
+`metro_station`은 기본 정규화 후 끝의 `역` 한 글자를 제거하고 남은 끝 공백을 제거한다. 예: `강남역`과 `강남`은 모두 `강남`. 이름 전체가 `역` 한 글자이면 빈 이름을 만들지 않도록 유지한다. 화면에는 원래 이름을 표시할 수 있다.
+
+| 렛츠메트로 항목 | 규격 |
+|---|---|
+| 역 ID | `^st-[0-9a-f]{16}$` |
+| 한국어 역명 | `source_id`, `label` (예: `강남`) |
+| 이름 샤드 | `metro/ledger/name-shards/station/{hh}.json` (`metro/ledger/index.json`의 `shard_template`), 대체 경로 `metro/ledger/name-shards/metro_station/{hh}.json` |
+| 상세 URL | `metro/?station={id}` |
+| 좌표 | `metro/ledger/geo/metro_station.json` (WGS84 `lat`, `lng`) |
 
 ### 3.2 금지(Deprecated) 경로
 `lets/config/entity_registry.json` 실측 기준 다음 경로는 절대 생성하지 않는다:
@@ -154,9 +168,9 @@
 
 | 필드 | 규칙 |
 |---|---|
-| `id` | UTF-8 문자열 `service\|kind\|normalized name`의 SHA-1 소문자 16진수 앞 **12자리**. `service`는 참조를 기록한 소비 서비스(`source_service`), `kind`는 `entity_kind`와 같다. 이름 정규화는 **NFKC → 소문자 → 앞뒤 공백 제거 → 연속 공백을 한 칸으로 정리**한다. 3.1절의 이름 샤드 정규화와 같다. |
+| `id` | UTF-8 문자열 `service\|kind\|normalized name`의 SHA-1 소문자 16진수 앞 **12자리**. `service`는 참조를 기록한 소비 서비스(`source_service`), `kind`는 `entity_kind`와 같다. 이름 정규화는 **NFKC → 소문자 → 앞뒤 공백 제거 → 연속 공백을 한 칸으로 정리**하며, `metro_station`은 추가로 끝의 `역`을 제거한다. 3.1.1절과 같다. |
 | `status` | `open`(수집 대기), `resolved`(연결 해결), `ambiguous`(동명이인 등으로 후보 판단 필요), `rejected`(수집 대상이 아님) 중 하나. 초기값은 `open`. |
-| `reason` | `not_found`(원장에 없음), `ambiguous`(같은 이름의 후보가 여러 개), `stale`(원장 또는 연결 정보 만료), `invalid`(유효하지 않은 참조) 중 하나. |
+| `reason` | `not_found`(원장에 없음), `ambiguous`(같은 이름의 후보가 여러 개), `stale`(기존 참조 ID와 다른 ID를 가진 동일 정규화 이름의 대상이 정확히 1개), `invalid`(유효하지 않은 참조) 중 하나. |
 | `candidates` | `status` 또는 `reason`이 `ambiguous`이면 **필수 배열**. 각 후보는 `id`(필수), `name`·`description`(선택)을 가진 객체를 권장한다. 첫 후보로 자동 연결하지 않는다. |
 | `ext` | 서비스별 추가 정보를 담는 객체. 정의되지 않은 추가 필드는 모두 이 객체 안에만 기록한다. |
 
@@ -196,7 +210,7 @@
 
 - 기존 최상위 `queue` 배열과 항목의 `query`, `kind` 별칭도 계속 읽는다.
 - `id`가 없거나 계산값과 다르면 표준 `id`를 계산한다. 기존 잘못된 `id`는 `ext.legacy_id`에 보존한다.
-- 사유가 없거나 허용값이 아니면 `not_found`(상태가 `ambiguous`이면 `ambiguous`)로 보정한다. 예: 기존 `owner_shard_unavailable` → `not_found`. 원래 사유는 `ext.legacy_reason`에 보존한다.
+- 사유가 없거나 허용값이 아니면 `not_found`(상태가 `ambiguous`이면 `ambiguous`)로 보정한다. 예: 기존 `owner_shard_unavailable` → `not_found`. 원래 사유는 `ext.cause`에 보존한다.
 - 상태가 없거나 허용값이 아니면 사유가 `ambiguous`일 때 `ambiguous`, 그 외에는 `open`으로 보정한다.
 - 모호한 항목에 `candidates` 배열이 없으면 경고 후 빈 배열을 넣는다.
 - 정의되지 않은 추가 필드는 `ext`로 옮긴다. 이름이 겹치면 `_legacy` 접미사를 붙여 두 값을 모두 보존한다.
@@ -204,6 +218,18 @@
 - `resolved`와 `rejected` 항목은 소유 서비스의 미해결 `items`와 미해결 지표에서 제외하고, 소유자별 파일의 `closed_items`에 보존한다.
 - 허브가 여러 서비스의 같은 참조를 병합한 `lets/data/gap-queue/by-owner/<owner>.json`은 기존 병합 필드(`source_services`, `context_urls`)를 유지한다. 병합 항목의 대표 `id`는 출처 서비스 이름순으로 첫 번째 원본 항목의 `id`이며, 각 원본 항목의 `id`·상태·사유·추가 정보는 `ext.source_items`에 남는다. 후보는 중복 없이 합친다.
 - GitHub Pages에 큐 파일이 없으면(404) 해당 공개 저장소 `main` 브랜치의 `data/missing-queue.json`을 읽는다. 둘 다 없으면 기존처럼 0건으로 처리한다.
+
+#### 5.1.2 기존 참조의 변경 판정과 서비스별 발행
+
+소비 서비스가 기존에 참조하던 대상 ID는 큐 항목의 `id`(큐 항목 자체의 식별자)와 구분해 `raw_id`에 기록한다. `lets/scripts/gap_queue.py`는 열린 항목에 `raw_id`가 있으면 소유 서비스의 `ledger/index.json`에 적힌 정적 이름 샤드에서 같은 정규화 이름을 찾는다. 같은 대상이 여러 별칭으로 중복 기록되어도 대상 ID 기준으로 한 번만 센다.
+
+- 같은 이름의 대상이 **정확히 1개**이고 그 ID가 `raw_id`와 다르면 `reason: stale`, `status: open`으로 분류한다. 해당 대상은 `candidates`에, 대상 ID는 `ext.target_id`에 기록한다.
+- 같은 이름의 대상이 **2개 이상**이면 `reason: ambiguous`, `status: ambiguous`로 분류하고 모든 대상을 `candidates` 배열에 기록한다. 자동으로 하나를 선택하지 않는다.
+- 대상의 ID가 `raw_id`와 같으면 기존 참조가 유지된 것이다. 같은 이름의 대상을 성공적으로 조회했으나 찾지 못했는데 기존 사유가 `stale`이면 `not_found`로 바꾼다.
+- 소유 원장이나 샤드를 읽을 수 없으면 기존 분류를 유지한다. `resolved`, `rejected` 항목과 `invalid` 항목은 재분류하지 않는다.
+- 재분류는 허브의 소유자별 집계 결과에만 적용한다. `summary.json`의 `reference_checks`에 판정 건수를 기록하고, `validation`은 각 서비스가 발행한 원본 항목의 규격 준수 여부를 집계한다.
+
+각 서비스의 큐 생성기는 표준 필드와 초기 `status: open`을 직접 발행한다. `owner_shard_unavailable`처럼 표준 사유 목록에 없는 원인은 `reason: not_found`로 발행하고 구체적인 원인을 `ext.cause`에 기록한다.
 
 ### 5.2 일일 품질 지표 (자가 향상 측정)
 `lets/data/data_ledger/latest.json`에 엣지별 4개 핵심 지표를 매일 누적 기록한다:

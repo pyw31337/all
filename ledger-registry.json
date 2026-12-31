@@ -19,21 +19,43 @@
     "hub_metrics_path": "https://pyw31337.github.io/lets/data/data_ledger/latest.json",
     "record_schema": {
       "required": [
+        "id",
         "name",
         "entity_kind",
         "owner",
         "source_service",
         "context_url",
         "count",
+        "status",
+        "reason",
         "first_seen",
         "last_seen"
       ],
       "optional": [
         "raw_id",
         "context_snippet",
-        "candidates_count",
-        "reason"
-      ]
+        "candidates",
+        "ext"
+      ],
+      "schema": "lets.missing_queue.v1",
+      "id_rule": "sha1(UTF-8 \"service|kind|normalized name\") first 12 lowercase hex chars; normalized name = NFKC -> lowercase -> trim -> collapse whitespace",
+      "status_enum": [
+        "open",
+        "resolved",
+        "ambiguous",
+        "rejected"
+      ],
+      "reason_enum": [
+        "not_found",
+        "ambiguous",
+        "stale",
+        "invalid"
+      ],
+      "required_when_ambiguous": [
+        "candidates"
+      ],
+      "additional_fields_container": "ext",
+      "legacy_policy": "warn_and_normalize"
     },
     "cadence": {
       "consumer_emit": "on_ingest_or_build",

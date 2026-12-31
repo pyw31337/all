@@ -1,0 +1,992 @@
+{
+  "schema": "lets.ledger_registry.v2-draft",
+  "version": "2026-12-31",
+  "status": "proposed_contract",
+  "base_url": "https://pyw31337.github.io/",
+  "upstream_ssot": "https://github.com/pyw31337/lets/blob/main/config/entity_registry.json",
+  "sdk_url": "https://pyw31337.github.io/lets/sdk/lets-entity.js",
+  "d1_policy": {
+    "daily_read_limit": 5000000,
+    "cross_service_d1_reads_allowed": false,
+    "transport": "static_github_pages_json",
+    "index_convention": "/<repo>/ledger/index.json",
+    "name_shard_convention": "/<repo>/ledger/name-shards/{hh}.json",
+    "name_shard_hash": "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex"
+  },
+  "gap_loop": {
+    "consumer_queue_path": "data/missing-queue.json",
+    "hub_aggregated_by_owner": "https://pyw31337.github.io/lets/data/gap-queue/by-owner/{owner}.json",
+    "hub_metrics_path": "https://pyw31337.github.io/lets/data/data_ledger/latest.json",
+    "record_schema": {
+      "required": [
+        "name",
+        "entity_kind",
+        "owner",
+        "source_service",
+        "context_url",
+        "count",
+        "first_seen",
+        "last_seen"
+      ],
+      "optional": [
+        "raw_id",
+        "context_snippet",
+        "candidates_count",
+        "reason"
+      ]
+    },
+    "cadence": {
+      "consumer_emit": "on_ingest_or_build",
+      "hub_aggregate": "daily_03:00_KST",
+      "owner_gap_fill": "daily_04:00_KST",
+      "consumer_reresolve": "daily_05:30_KST"
+    }
+  },
+  "services": {
+    "people": {
+      "label": "렛츠피플",
+      "repo": "pyw31337/people",
+      "home": "people/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json",
+        "d1:lets-people-private"
+      ],
+      "verified_count": 65355,
+      "verified_count_note": "people/data/site.json profiles (2026-12-31)",
+      "owns": [
+        "person",
+        "org",
+        "case"
+      ]
+    },
+    "law": {
+      "label": "렛츠로",
+      "repo": "pyw31337/law",
+      "home": "law/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 259734,
+      "verified_count_note": "law/data/archive/manifest.json sum_lawgo (prec 176,418, detc 38,795, decc 35,491, expc 9,030, bill 1,167, statutes 116 / 17,154 articles)",
+      "owns": [
+        "statute",
+        "precedent",
+        "bill"
+      ]
+    },
+    "insu": {
+      "label": "렛츠인슈",
+      "repo": "pyw31337/insu",
+      "home": "insu/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 5756,
+      "verified_count_note": "insu/data/site/meta.json products 5,756, versions 37,488, docs 10,543, insurers 30",
+      "owns": [
+        "insu_product",
+        "insu_insurer",
+        "insu_scene"
+      ]
+    },
+    "news": {
+      "label": "렛츠뉴스",
+      "repo": "pyw31337/news",
+      "home": "news/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "git_branch:data",
+        "d1:newsboard-sync",
+        "d1:newsboard-archive"
+      ],
+      "verified_count": 2035,
+      "verified_count_note": "news data branch article bundles (30-min cadence)",
+      "owns": [
+        "issue",
+        "news_entity"
+      ]
+    },
+    "music": {
+      "label": "렛츠뮤직",
+      "repo": "pyw31337/music",
+      "home": "music/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json_gz"
+      ],
+      "verified_count": 121109,
+      "verified_count_note": "music/data/playable_catalog.json.gz tracks",
+      "owns": [
+        "music_track",
+        "music_playlist"
+      ]
+    },
+    "art": {
+      "label": "렛츠아트",
+      "repo": "pyw31337/art",
+      "home": "art/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 95921,
+      "verified_count_note": "art/data/v2/facets.json artworks",
+      "owns": [
+        "artwork",
+        "art_artist",
+        "art_museum"
+      ]
+    },
+    "culture": {
+      "label": "컬처플로우",
+      "repo": "pyw31337/culture",
+      "home": "culture/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 7480,
+      "verified_count_note": "culture/data/performances.json performances & exhibitions",
+      "owns": [
+        "culture_item"
+      ]
+    },
+    "asset": {
+      "label": "렛츠에셋",
+      "repo": "pyw31337/asset",
+      "home": "asset/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 163,
+      "verified_count_note": "asset/data/market/snapshot.json tracked tickers & macro/realty series",
+      "owns": [
+        "stock",
+        "apt"
+      ]
+    },
+    "camp": {
+      "label": "렛츠캠핑",
+      "repo": "pyw31337/camp",
+      "home": "camp/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json",
+        "d1"
+      ],
+      "verified_count": 7843,
+      "verified_count_note": "camp/explore/data/campgrounds.json campgrounds",
+      "owns": [
+        "camp_place"
+      ]
+    },
+    "cctv": {
+      "label": "렛츠뷰",
+      "repo": "pyw31337/cctv",
+      "home": "cctv/",
+      "role": "owner",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 21145,
+      "verified_count_note": "cctv/data/boot.json cameras",
+      "owns": [
+        "cctv_camera"
+      ]
+    },
+    "metro": {
+      "label": "렛츠메트로",
+      "repo": "pyw31337/metro",
+      "home": "metro/",
+      "role": "owner",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 671,
+      "verified_count_note": "metro/data/master-subway.json stations",
+      "owns": [
+        "metro_station"
+      ]
+    },
+    "cart": {
+      "label": "렛츠카트",
+      "repo": "pyw31337/cart",
+      "home": "cart/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json",
+        "d1"
+      ],
+      "verified_count": 146,
+      "verified_count_note": "cart/data/hotdeals/latest.json active hotdeals + personal purchase ledger",
+      "owns": [
+        "cart_product",
+        "cart_query"
+      ]
+    },
+    "meat": {
+      "label": "렛츠미트",
+      "repo": "pyw31337/meat",
+      "home": "meat/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 1039,
+      "verified_count_note": "meat/data/integrated_meat_analytics.json retail price records",
+      "owns": [
+        "meat_item"
+      ]
+    },
+    "hair": {
+      "label": "렛츠헤어",
+      "repo": "pyw31337/hair",
+      "home": "hair/",
+      "role": "owner_and_consumer",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 540,
+      "verified_count_note": "hair/data/salons_live.json unique salons across 12 regions",
+      "owns": [
+        "hair_salon"
+      ]
+    },
+    "calendar": {
+      "label": "렛츠캘린더",
+      "repo": "pyw31337/calendar",
+      "home": "calendar/",
+      "role": "consumer_projection",
+      "storage": [
+        "static_json",
+        "firebase"
+      ],
+      "verified_count": 2650,
+      "verified_count_note": "calendar/data/culture-performances.json projection from culture",
+      "owns": []
+    },
+    "limery": {
+      "label": "라임리",
+      "repo": "pyw31337/limery",
+      "home": null,
+      "private": true,
+      "role": "private_consumer_hub",
+      "storage": [
+        "d1:limery",
+        "static_snapshot"
+      ],
+      "verified_count": 23386,
+      "verified_count_note": "D1 limery.ledger_entries 23,386 rows, 2,166 valid orders, 14,544 events (private family OS)",
+      "owns": []
+    },
+    "pick": {
+      "label": "렛츠픽",
+      "repo": "pyw31337/pick",
+      "home": "pick/",
+      "role": "tool",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 0,
+      "verified_count_note": "Designer asset/provenance extension landing page",
+      "owns": []
+    },
+    "lets": {
+      "label": "렛츠 허브",
+      "repo": "pyw31337/lets",
+      "home": "lets/",
+      "role": "registry_and_observability_hub",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 14,
+      "verified_count_note": "SSOT entity_registry.json, lets-entity.js SDK, data_ledger & gap-queue hub",
+      "owns": []
+    },
+    "all": {
+      "label": "PYW Hub",
+      "repo": "pyw31337/all",
+      "home": "all/",
+      "role": "portfolio_and_architecture_docs",
+      "storage": [
+        "static_json"
+      ],
+      "verified_count": 19,
+      "verified_count_note": "Portfolio showcase & ecosystem contract docs",
+      "owns": []
+    }
+  },
+  "entities": {
+    "person": {
+      "owner": "people",
+      "label": "인물",
+      "id_pattern": "^wd-Q[1-9]\\d*$",
+      "landing_url": "people/person.html?id={id}",
+      "fallback_url": "people/people.html?q={name}",
+      "ledger_index_url": "people/ledger/index.json",
+      "name_shard_url": "people/data/search/exact/{shard}.json",
+      "status": "live_in_v1",
+      "official_sources": [
+        "Wikidata",
+        "Wikipedia",
+        "열린국회정보",
+        "선관위",
+        "DART 임원",
+        "KMDB",
+        "TMDB"
+      ]
+    },
+    "org": {
+      "owner": "people",
+      "label": "기관·기업·단체",
+      "id_pattern": "^org-[0-9a-f]{12}$",
+      "landing_url": "people/org.html?id={id}",
+      "fallback_url": "people/orgs.html?q={name}",
+      "ledger_index_url": "people/ledger/index.json",
+      "name_shard_url": "people/ledger/name-shards/org/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "DART 기업개황",
+        "Wikidata",
+        "정부조직도"
+      ]
+    },
+    "case": {
+      "owner": "people",
+      "label": "인물 연관 사건",
+      "id_pattern": "^[a-z0-9][a-z0-9-]*$",
+      "landing_url": "people/case.html?id={id}",
+      "fallback_url": "people/crime.html",
+      "ledger_index_url": "people/ledger/index.json",
+      "name_shard_url": "people/ledger/name-shards/case/{shard}.json",
+      "status": "live_in_v1",
+      "official_sources": [
+        "렛츠로 판례 연계",
+        "위키백과 사건"
+      ]
+    },
+    "statute": {
+      "owner": "law",
+      "label": "법령",
+      "id_pattern": "^\\d{6}$",
+      "landing_url": "law/statutes.html?law={id}",
+      "fallback_url": "law/statutes.html",
+      "ledger_index_url": "law/ledger/index.json",
+      "name_shard_url": "law/ledger/name-shards/statute/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "국가법령정보센터(law.go.kr)"
+      ]
+    },
+    "precedent": {
+      "owner": "law",
+      "label": "판례·결정례·해석례",
+      "id_pattern": "^\\d+$",
+      "landing_url": "law/cases.html?t={t}&id={id}&y={y}",
+      "fallback_url": "law/cases.html?q={name}",
+      "ledger_index_url": "law/ledger/index.json",
+      "name_shard_url": "law/ledger/name-shards/precedent/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "법제처 국가법령정보센터",
+        "대법원",
+        "헌법재판소"
+      ]
+    },
+    "bill": {
+      "owner": "law",
+      "label": "국회 의안",
+      "id_pattern": "^\\d+$",
+      "landing_url": "law/bills.html?no={id}",
+      "fallback_url": "law/bills.html?q={name}",
+      "ledger_index_url": "law/ledger/index.json",
+      "name_shard_url": "law/ledger/name-shards/bill/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "열린국회정보 의안정보시스템"
+      ]
+    },
+    "insu_product": {
+      "owner": "insu",
+      "label": "보험 상품·약관",
+      "id_pattern": "^[0-9a-f]{14}$",
+      "landing_url": "insu/product/{id}.html",
+      "fallback_url": "insu/",
+      "ledger_index_url": "insu/ledger/index.json",
+      "name_shard_url": "insu/ledger/name-shards/product/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "생명보험협회",
+        "손해보험협회",
+        "금융감독원"
+      ]
+    },
+    "insu_insurer": {
+      "owner": "insu",
+      "label": "보험사",
+      "id_pattern": null,
+      "landing_url": "insu/terms.html?insurer={name}",
+      "fallback_url": "insu/market.html",
+      "ledger_index_url": "insu/ledger/index.json",
+      "name_shard_url": "insu/ledger/name-shards/insurer/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "금융감독원",
+        "생·손보협회"
+      ]
+    },
+    "insu_scene": {
+      "owner": "insu",
+      "label": "보험 청구·분쟁 시나리오",
+      "id_pattern": "^[a-z0-9_]+$",
+      "landing_url": "insu/situations.html?scene={id}",
+      "fallback_url": "insu/situations.html",
+      "ledger_index_url": "insu/ledger/index.json",
+      "name_shard_url": "insu/ledger/name-shards/scene/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "금융감독원 분쟁조정사례",
+        "보험약관 표준해석"
+      ]
+    },
+    "issue": {
+      "owner": "news",
+      "label": "뉴스 이슈·사건 타임라인",
+      "id_pattern": "^i[0-9a-f]{8}$",
+      "landing_url": "news/?issue={id}",
+      "fallback_url": "news/",
+      "ledger_index_url": "news/ledger/index.json",
+      "name_shard_url": "news/ledger/name-shards/issue/{shard}.json",
+      "status": "live_in_v1",
+      "official_sources": [
+        "국내 주요 언론사 피드"
+      ]
+    },
+    "news_entity": {
+      "owner": "news",
+      "label": "뉴스 엔티티 허브",
+      "id_pattern": null,
+      "landing_url": "news/e/?k={name}",
+      "fallback_url": "news/",
+      "ledger_index_url": "news/ledger/index.json",
+      "name_shard_url": null,
+      "status": "live_in_v1",
+      "official_sources": [
+        "렛츠뉴스 기사 집계"
+      ]
+    },
+    "music_track": {
+      "owner": "music",
+      "label": "음원·곡",
+      "id_pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "landing_url": "music/player.html?id={id}",
+      "fallback_url": "music/",
+      "ledger_index_url": "music/ledger/index.json",
+      "name_shard_url": "music/ledger/name-shards/track/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "Musopen",
+        "Internet Archive",
+        "IMSLP",
+        "Wikimedia Commons"
+      ]
+    },
+    "music_playlist": {
+      "owner": "music",
+      "label": "음악 재생목록",
+      "id_pattern": "^[a-z0-9][a-z0-9-]*$",
+      "landing_url": "music/playlists.html?pl={id}",
+      "fallback_url": "music/",
+      "ledger_index_url": "music/ledger/index.json",
+      "name_shard_url": null,
+      "status": "live_in_v1",
+      "official_sources": [
+        "렛츠뮤직 큐레이션"
+      ]
+    },
+    "artwork": {
+      "owner": "art",
+      "label": "미술 작품",
+      "id_pattern": "^[a-z][a-z0-9]*_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "landing_url": "art/w/{id}.html",
+      "fallback_url": "art/",
+      "ledger_index_url": "art/ledger/index.json",
+      "name_shard_url": "art/ledger/name-shards/artwork/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "Wikidata",
+        "Met Museum",
+        "AIC",
+        "Rijksmuseum",
+        "국립중앙박물관"
+      ]
+    },
+    "art_artist": {
+      "owner": "art",
+      "label": "미술 작가(렛츠아트 뷰)",
+      "id_pattern": "^a-[a-z0-9][a-z0-9-]*$",
+      "landing_url": "art/collection.html?type=artist&id={id}",
+      "fallback_url": "art/collection.html?type=artist",
+      "ledger_index_url": "art/ledger/index.json",
+      "name_shard_url": "art/ledger/name-shards/artist/{shard}.json",
+      "status": "needs_people_qid_bridge",
+      "official_sources": [
+        "Wikidata QID 매핑(people 원장 연계)"
+      ]
+    },
+    "art_museum": {
+      "owner": "art",
+      "label": "미술관·박물관",
+      "id_pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "landing_url": "art/collection.html?type=museum&id={id}",
+      "fallback_url": "art/collection.html?type=museum",
+      "ledger_index_url": "art/ledger/index.json",
+      "name_shard_url": null,
+      "status": "live_in_v1",
+      "official_sources": [
+        "Wikidata",
+        "공공 박물관 API"
+      ]
+    },
+    "culture_item": {
+      "owner": "culture",
+      "label": "공연·전시·행사",
+      "id_pattern": "^[A-Za-z0-9가-힣_~][A-Za-z0-9가-힣_~.-]*$",
+      "landing_url": "culture/#p={id}",
+      "fallback_url": "culture/",
+      "ledger_index_url": "culture/ledger/index.json",
+      "name_shard_url": "culture/ledger/name-shards/item/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "KOPIS",
+        "서울열린데이터광장",
+        "TourAPI"
+      ]
+    },
+    "stock": {
+      "owner": "asset",
+      "label": "상장 종목·공시",
+      "id_pattern": "^[A-Za-z0-9][A-Za-z0-9._]{0,15}$",
+      "landing_url": "asset/#/s/{id}",
+      "fallback_url": "asset/",
+      "ledger_index_url": "asset/ledger/index.json",
+      "name_shard_url": "asset/ledger/name-shards/stock/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "KRX",
+        "DART",
+        "SEC EDGAR",
+        "ECOS"
+      ]
+    },
+    "apt": {
+      "owner": "asset",
+      "label": "아파트 단지",
+      "id_pattern": null,
+      "landing_url": "asset/#/apt/{gu}/{name}/{guName}",
+      "fallback_url": "asset/#/realty",
+      "ledger_index_url": "asset/ledger/index.json",
+      "name_shard_url": "asset/ledger/name-shards/apt/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "국토교통부 실거래가 API",
+        "한국부동산원"
+      ]
+    },
+    "camp_place": {
+      "owner": "camp",
+      "label": "캠핑장",
+      "id_pattern": "^\\d+$",
+      "landing_url": "camp/place/{id}/",
+      "fallback_url": "camp/",
+      "ledger_index_url": "camp/ledger/index.json",
+      "name_shard_url": "camp/ledger/name-shards/place/{shard}.json",
+      "status": "needs_name_shard",
+      "official_sources": [
+        "고캠핑 API",
+        "땡큐캠핑",
+        "지자체 공공데이터"
+      ]
+    },
+    "cctv_camera": {
+      "owner": "cctv",
+      "label": "CCTV 카메라",
+      "id_pattern": "^[A-Za-z0-9가-힣][A-Za-z0-9가-힣 _\\-\\[\\]().,/]{0,79}$",
+      "landing_url": "cctv/?cctv={id}",
+      "fallback_url": "cctv/",
+      "ledger_index_url": "cctv/ledger/index.json",
+      "name_shard_url": null,
+      "status": "live_in_v1",
+      "official_sources": [
+        "ITS/NTIC",
+        "UTIC",
+        "GITS"
+      ]
+    },
+    "metro_station": {
+      "owner": "metro",
+      "label": "지하철역·편의시설",
+      "id_pattern": "^[A-Za-z0-9_-]+$",
+      "landing_url": "metro/?station={id}",
+      "fallback_url": "metro/",
+      "ledger_index_url": "metro/ledger/index.json",
+      "name_shard_url": "metro/ledger/name-shards/station/{shard}.json",
+      "status": "proposed_new_v2",
+      "official_sources": [
+        "서울교통공사",
+        "국토부 철도산업정보센터"
+      ]
+    },
+    "cart_product": {
+      "owner": "cart",
+      "label": "구매·핫딜 상품",
+      "id_pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "landing_url": "cart/detail.html?id={id}",
+      "fallback_url": "cart/catalog/?q={name}",
+      "ledger_index_url": "cart/ledger/index.json",
+      "name_shard_url": "cart/ledger/name-shards/product/{shard}.json",
+      "status": "proposed_new_v2",
+      "official_sources": [
+        "사용자 구매기록",
+        "핫딜·가격비교 피드"
+      ]
+    },
+    "cart_query": {
+      "owner": "cart",
+      "label": "상품 검색",
+      "id_pattern": null,
+      "landing_url": "cart/catalog/?q={name}",
+      "fallback_url": "cart/",
+      "ledger_index_url": "cart/ledger/index.json",
+      "name_shard_url": null,
+      "status": "live_in_v1",
+      "official_sources": [
+        "렛츠카트 카탈로그"
+      ]
+    },
+    "meat_item": {
+      "owner": "meat",
+      "label": "축산 부위·소매 시세",
+      "id_pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "landing_url": "meat/detail.html?id={id}",
+      "fallback_url": "meat/",
+      "ledger_index_url": "meat/ledger/index.json",
+      "name_shard_url": "meat/ledger/name-shards/item/{shard}.json",
+      "status": "proposed_new_v2",
+      "official_sources": [
+        "KAMIS 농축산물 유통정보",
+        "메가마트 시세"
+      ]
+    },
+    "hair_salon": {
+      "owner": "hair",
+      "label": "미용실",
+      "id_pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "landing_url": "hair/detail.html?id={id}",
+      "fallback_url": "hair/",
+      "ledger_index_url": "hair/ledger/index.json",
+      "name_shard_url": "hair/ledger/name-shards/salon/{shard}.json",
+      "status": "proposed_new_v2",
+      "official_sources": [
+        "행정안전부 지방행정인허가 데이터"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "id": "news-to-law",
+      "priority": "P0",
+      "user_requested": true,
+      "from": "news",
+      "to": "law",
+      "entity_kinds": [
+        "statute",
+        "precedent",
+        "bill"
+      ],
+      "purpose": "뉴스 사건·이슈에서 관련 법령·판례·국회 의안 원장으로 심층 탐색",
+      "current_state": "unlinked",
+      "blocker": "law statute/precedent/bill 이름 해석 샤드 미구축"
+    },
+    {
+      "id": "news-to-people",
+      "priority": "P0",
+      "user_requested": true,
+      "from": "news",
+      "to": "people",
+      "entity_kinds": [
+        "person",
+        "org"
+      ],
+      "purpose": "뉴스 인물·기업·기관 값을 렛츠피플 원장으로 연결",
+      "current_state": "partial_live",
+      "blocker": "PR #219로 인물 평문 링크 시작; org 이름 샤드 부재 및 스토리라인 집계 0건 보정 필요"
+    },
+    {
+      "id": "music-to-people",
+      "priority": "P0",
+      "user_requested": true,
+      "from": "music",
+      "to": "people",
+      "entity_kinds": [
+        "person"
+      ],
+      "purpose": "렛츠뮤직 작사가·작곡가를 렛츠피플 인물 원장으로 연결",
+      "current_state": "unlinked",
+      "blocker": "artists_index.json ↔ people wd-QID 매핑 및 미등록 작곡가·작사가 갭 큐 연동 필요"
+    },
+    {
+      "id": "law-to-insu",
+      "priority": "P0",
+      "user_requested": true,
+      "from": "law",
+      "to": "insu",
+      "entity_kinds": [
+        "insu_product",
+        "insu_insurer",
+        "insu_scene"
+      ],
+      "purpose": "렛츠로 법률분쟁·판례 중 보험약관·보험사·청구 시나리오 이슈를 렛츠인슈로 연결",
+      "current_state": "metrics_only_73",
+      "blocker": "cross_validation_hub 73건 집계만 존재; law 판례·분쟁 UI 직접 링크 및 insu 샤드 필요"
+    },
+    {
+      "id": "insu-to-law",
+      "priority": "P1",
+      "user_requested": false,
+      "from": "insu",
+      "to": "law",
+      "entity_kinds": [
+        "precedent",
+        "statute",
+        "bill"
+      ],
+      "purpose": "보험 분쟁·면책 사례에서 원장 판례·법령으로 역방향 연결",
+      "current_state": "metrics_only_73",
+      "blocker": "insu cases.html에서 law 캐노니컬 URL 직결 필요"
+    },
+    {
+      "id": "insu-to-asset-people",
+      "priority": "P1",
+      "user_requested": false,
+      "from": "insu",
+      "to": "asset",
+      "entity_kinds": [
+        "stock",
+        "org"
+      ],
+      "purpose": "30개 보험사의 상장 공시(DART)·재무·임원 정보 연결",
+      "current_state": "unlinked_ui",
+      "blocker": "data_ledger 500공시 중 1건 매칭, 보험사명↔종목코드 매핑 테이블 필요"
+    },
+    {
+      "id": "art-to-people",
+      "priority": "P1",
+      "user_requested": false,
+      "from": "art",
+      "to": "people",
+      "entity_kinds": [
+        "person"
+      ],
+      "purpose": "렛츠아트 작가(a-...)를 렛츠피플 인물 원장(wd-Q...)과 양방향 연결",
+      "current_state": "workflow_exists",
+      "blocker": "people-qid-map.yml 결과를 표준 갭 큐·양방향 링크로 확장"
+    },
+    {
+      "id": "culture-to-people-art-music-metro",
+      "priority": "P1",
+      "user_requested": false,
+      "from": "culture",
+      "to": "people",
+      "entity_kinds": [
+        "person",
+        "art_artist",
+        "music_track",
+        "metro_station"
+      ],
+      "purpose": "공연 출연진→피플(372건), 전시작가→아트(7건), 클래식→뮤직(66건), 공연장→메트로 800m(1,367건) 화면 직결",
+      "current_state": "counted_ui_false",
+      "blocker": "data_ledger에 매칭 건수 실측 완료, 화면 링크 미노출"
+    },
+    {
+      "id": "camp-to-cctv",
+      "priority": "P1",
+      "user_requested": false,
+      "from": "camp",
+      "to": "cctv",
+      "entity_kinds": [
+        "cctv_camera"
+      ],
+      "purpose": "캠핑장 반경 5km CCTV(6,983건 실측)로 가는 길·현지 날씨 확인",
+      "current_state": "counted_ui_false",
+      "blocker": "data_ledger 6,983/7,841 매칭 완료, 캠핑장 상세 화면 링크 노출 필요"
+    },
+    {
+      "id": "calendar-to-culture-camp",
+      "priority": "P2",
+      "user_requested": false,
+      "from": "calendar",
+      "to": "culture",
+      "entity_kinds": [
+        "culture_item",
+        "camp_place"
+      ],
+      "purpose": "생활 일정 투영본(2,650건)에서 컬처플로우·캠핑 원장 상세로 랜딩",
+      "current_state": "partial_live",
+      "blocker": "missing-queue.json 표준 스키마 전환 및 culture/#p={id} 통일"
+    },
+    {
+      "id": "limery-to-all-owners",
+      "priority": "P2",
+      "user_requested": false,
+      "from": "limery",
+      "to": "insu",
+      "entity_kinds": [
+        "insu_product",
+        "stock",
+        "apt",
+        "cart_product",
+        "culture_item",
+        "camp_place",
+        "statute"
+      ],
+      "purpose": "가족 OS(라임리)에서 내 보험·자산·구매기록·정책을 각 서비스 원장과 정적 인덱스로 연결",
+      "current_state": "partial_live",
+      "blocker": "GitHub Actions 결제/한도 복구 후 정적 인덱스 소비 방식으로 D1 읽기 절감"
+    },
+    {
+      "id": "meat-to-cart",
+      "priority": "P2",
+      "user_requested": false,
+      "from": "meat",
+      "to": "cart",
+      "entity_kinds": [
+        "cart_query",
+        "cart_product"
+      ],
+      "purpose": "축산 소매 시세(KAMIS/메가마트)와 렛츠카트 장바구니 단가·핫딜 비교 연결",
+      "current_state": "unlinked",
+      "blocker": "meat 상세 URL 신설 및 cart 품목명 정규화 필요"
+    },
+    {
+      "id": "hair-to-metro",
+      "priority": "P3",
+      "user_requested": false,
+      "from": "hair",
+      "to": "metro",
+      "entity_kinds": [
+        "metro_station"
+      ],
+      "purpose": "미용실 540곳 인근 지하철역·출구 편의시설 연결",
+      "current_state": "unlinked",
+      "blocker": "metro_station 인덱스 및 좌표 반경 매칭 배치 필요"
+    }
+  ],
+  "duplicated_ledgers": [
+    {
+      "domain": "인물 (Person)",
+      "canonical_owner": "people",
+      "duplicates": [
+        "news (people.yml, politicians.yml, legal-careers.yml, legal branch)",
+        "art (art_artist)",
+        "music (artists_index.json)",
+        "law (people.html)",
+        "asset (collect_lawyers.yml)"
+      ],
+      "resolution": "people wd-QID를 단일 원장으로 고정. 소비 서비스는 자체 인물 DB 확장을 중단하고 QID 참조 + 미해결 갭 큐 제출로 전환."
+    },
+    {
+      "domain": "기업·기관·보험사 (Org / Company / Insurer)",
+      "canonical_owner": "people (기본 프로필·임원) + asset (상장 시세·공시) + insu (보험사 약관·상품)",
+      "duplicates": [
+        "news (corporate.yml)",
+        "insu (30 insurers)",
+        "asset (163 tickers)",
+        "people (org-... + DART)"
+      ],
+      "resolution": "기관 정체성(org-ID)은 people, 상장 종목·공시(stock)는 asset, 보험사 상품·약관(insu_insurer)은 insu가 소유하며 교차 키(corp_code/ticker)로 1:1 매핑."
+    },
+    {
+      "domain": "사건·판례·분쟁 (Case / Precedent / Dispute)",
+      "canonical_owner": "law (판례·헌재·법령·의안 원장)",
+      "duplicates": [
+        "people (case.html, crime.html)",
+        "insu (cases.html 보험 분쟁)",
+        "news (legal.yml)"
+      ],
+      "resolution": "판례·결정례·법령·의안 원문은 law가 단일 소유. people은 사건 slug에 law precedent/statute ID를 참조하고, insu는 보험 분쟁 사례를 law precSeq에 연결."
+    },
+    {
+      "domain": "공연·전시·행사 (Culture Event)",
+      "canonical_owner": "culture",
+      "duplicates": [
+        "calendar (culture-performances.json 2,650건)",
+        "camp (culture-events.yml)"
+      ],
+      "resolution": "culture가 원장 소유. calendar·camp는 투영(projection) 캐시만 유지하되 항상 culture/#p={id} 캐노니컬 링크를 보존."
+    },
+    {
+      "domain": "상품·가격·소비 (Product / Price)",
+      "canonical_owner": "cart (구매·상품 원장) + meat (축산 시세 전문 원장)",
+      "duplicates": [
+        "limery (가계부·실주문 2,166건)",
+        "cart (핫딜·구매)",
+        "meat (KAMIS·메가마트 1,039건)"
+      ],
+      "resolution": "구매 내역·상품 원장은 cart, 축산 도소매 시세는 meat가 소유. limery는 개인 소비 뷰로서 cart 원장을 기본 연동."
+    }
+  ],
+  "rollout_waves": [
+    {
+      "wave": 0,
+      "title": "공통 규격·허브 기반",
+      "services": [
+        "lets"
+      ],
+      "goal": "entity_registry.json v2 반영, lets-entity.js 확장, gap-queue 허브 집계 및 품질 지표 공개"
+    },
+    {
+      "wave": 1,
+      "title": "P0 핵심 4대 엣지",
+      "services": [
+        "people",
+        "law",
+        "insu",
+        "news",
+        "music"
+      ],
+      "goal": "news→law, news→people, music→people, law→insu 연결 및 일일 갭 수집 루프 가동"
+    },
+    {
+      "wave": 2,
+      "title": "문화·생활·자산 고부가 엣지",
+      "services": [
+        "art",
+        "culture",
+        "camp",
+        "cctv",
+        "metro",
+        "asset",
+        "calendar"
+      ],
+      "goal": "이미 실측된 매칭(camp↔cctv 6,983건, culture↔metro 1,367건 등) 화면 직결 및 인덱스 표준화"
+    },
+    {
+      "wave": 3,
+      "title": "소비·라이프스타일·허브 마감",
+      "services": [
+        "cart",
+        "meat",
+        "hair",
+        "limery",
+        "pick",
+        "all"
+      ],
+      "goal": "구매·시세·가족 OS·포트폴리오 연계 완성 및 중복 수집 파이프라인 정리"
+    }
+  ]
+}

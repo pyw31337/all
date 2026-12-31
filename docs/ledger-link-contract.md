@@ -274,6 +274,7 @@
 
 - 같은 이름의 대상이 **정확히 1개**이고 그 ID가 `raw_id`와 다르면 `reason: stale`, `status: open`으로 분류한다. 해당 대상은 `candidates`에, 대상 ID는 `ext.target_id`에 기록한다.
 - 같은 이름의 대상이 **2개 이상**이면 `reason: ambiguous`, `status: ambiguous`로 분류하고 모든 대상을 `candidates` 배열에 기록한다. 자동으로 하나를 선택하지 않는다.
+- 같은 이름의 대상이 **정확히 1개**이고 `raw_id`가 없지만 생년·직업 등 동일인 근거가 없거나 서로 맞지 않으면 자동 연결하지 않는다. `reason: ambiguous`, `status: ambiguous`로 분류하고 그 대상을 `candidates`에, 원인은 `ext.cause`(예: `no_evidence`, `occupation_mismatch`, `birth_year_mismatch`, `name_match_unverified`)에 기록한다.
 - 대상의 ID가 `raw_id`와 같으면 기존 참조가 유지된 것이다. 같은 이름의 대상을 성공적으로 조회했으나 찾지 못했는데 기존 사유가 `stale`이면 `not_found`로 바꾼다.
 - 소유 원장이나 샤드를 읽을 수 없으면 기존 분류를 유지한다. `resolved`, `rejected` 항목과 `invalid` 항목은 재분류하지 않는다.
 - 재분류는 허브의 소유자별 집계 결과에만 적용한다. `summary.json`의 `reference_checks`에 판정 건수를 기록하고, `validation`은 각 서비스가 발행한 원본 항목의 규격 준수 여부를 집계한다.

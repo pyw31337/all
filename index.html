@@ -11,9 +11,9 @@
   <script>(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="css/portfolio.css?v=20261222s">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.10.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.10.0">
+  <link rel="stylesheet" href="css/portfolio.css?v=20261231a">
   <noscript><style>[data-hero],.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -416,6 +416,74 @@
       </div>
     </section>
 
+    <!-- SERVICE LINKS (서비스 연결 현황) -->
+    <section class="section links" id="links" aria-labelledby="links-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Connected Services</p>
+          <h2 id="links-title">서비스 연결 현황</h2>
+          <p class="sec-head__en" lang="en">How my services share and enrich each other's records.</p>
+        </header>
+
+        <div class="links__why reveal">
+          <p class="links__why-lead">기록은 혼자 있을 때보다 <mark class="hlm">다른 기록과 이어질 때</mark> 더 많은 것을 말해 줍니다.</p>
+          <p>저는 서비스마다 맡은 영역의 기록을 한곳에 정리하고, 다른 서비스가 그 기록을 가져다 쓸 수 있게 잇습니다. 공연의 출연진은 렛츠피플의 인물 기록으로, 캠핑장은 주변 렛츠뷰의 도로 영상으로 이어집니다. 그러면 한 서비스만으로는 알 수 없던 맥락이 다음 판단의 근거가 됩니다.</p>
+          <p>아래 수치는 이 연결이 지금 어디까지 이루어졌는지를 보여 주는 실제 집계입니다. 연결되지 않은 기록은 매일 다시 찾아 채워 가는 대상으로 봅니다.</p>
+        </div>
+
+        <div class="links__panel" id="links-panel" data-state="loading" aria-busy="true">
+          <p class="links__status" id="links-status" role="status" aria-live="polite">서비스 연결 현황을 불러오는 중입니다.</p>
+
+          <div class="links__loading" id="links-loading" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="links__error" id="links-error" hidden>
+            <p id="links-error-msg">서비스 연결 현황을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+            <button type="button" class="links__retry" id="links-retry">다시 시도</button>
+          </div>
+
+          <div class="links__body" id="links-body" hidden>
+            <dl class="links__kpis">
+              <div class="links__kpi">
+                <dt>연결률</dt>
+                <dd><b id="links-rate">—</b><small id="links-rate-note"></small></dd>
+              </div>
+              <div class="links__kpi">
+                <dt>미해결 건수</dt>
+                <dd><b id="links-unresolved">—</b><small id="links-unresolved-note"></small></dd>
+              </div>
+              <div class="links__kpi">
+                <dt>연결 관계</dt>
+                <dd><b id="links-edges">—</b><small id="links-edges-note"></small></dd>
+              </div>
+            </dl>
+
+            <figure class="links__graph">
+              <div class="links__stage" id="links-graph"></div>
+              <figcaption class="links__legend">
+                <span><i class="links__sw links__sw--on"></i>연결률을 측정한 관계</span>
+                <span><i class="links__sw links__sw--off"></i>아직 측정하지 않은 관계</span>
+                <span class="links__legend-note">화살표는 기록을 가져다 쓰는 방향입니다.</span>
+              </figcaption>
+            </figure>
+
+            <div class="links__tablewrap">
+              <table class="links__table">
+                <caption>서비스 간 연결 관계별 현황</caption>
+                <thead><tr><th scope="col">연결 관계</th><th scope="col">연결률</th><th scope="col">연결 / 대상</th><th scope="col">미해결</th></tr></thead>
+                <tbody id="links-rows"></tbody>
+              </table>
+            </div>
+            <ul class="links__cards" id="links-cards" aria-label="서비스 간 연결 관계별 현황"></ul>
+
+            <p class="links__updated" id="links-updated"></p>
+          </div>
+          <noscript><p class="links__status">서비스 연결 현황은 스크립트가 켜져 있을 때 표시됩니다.</p></noscript>
+        </div>
+      </div>
+    </section>
+
     <!-- PROFILE -->
     <section class="section profile" id="profile">
       <div class="wrap">
@@ -454,5 +522,6 @@
   <script type="module" src="js/hero/hero.js?v=20261221-1"></script>
   <script type="module" src="js/portfolio.js?v=20261221"></script>
   <script type="module" src="js/resume-doc.js?v=20261224"></script>
+  <script defer src="js/links.js?v=20261231a"></script>
 </body>
 </html>

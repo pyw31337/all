@@ -130,6 +130,7 @@
   "updated_at": "2026-12-31T02:30:00+09:00",
   "items": [
     {
+      "id": "21fe4f4f7392",
       "name": "홍난파",
       "entity_kind": "person",
       "owner": "people",
@@ -137,13 +138,72 @@
       "context_url": "https://pyw31337.github.io/music/player.html?id=bongseonhwa",
       "context_snippet": "작곡: 홍난파 / 작사: 김형준",
       "count": 14,
+      "status": "open",
       "reason": "not_found",
       "first_seen": "2026-12-30",
-      "last_seen": "2026-12-31"
+      "last_seen": "2026-12-31",
+      "ext": {}
     }
   ]
 }
 ```
+
+#### 5.1.1 갭 레코드 확장 규격 (`lets.missing_queue.v1`, 하위 호환)
+
+스키마 이름은 `lets.missing_queue.v1`을 유지한다. 새로 발행하는 모든 항목은 다음 규칙을 따른다.
+
+| 필드 | 규칙 |
+|---|---|
+| `id` | UTF-8 문자열 `service\|kind\|normalized name`의 SHA-1 소문자 16진수 앞 **12자리**. `service`는 참조를 기록한 소비 서비스(`source_service`), `kind`는 `entity_kind`와 같다. 이름 정규화는 **NFKC → 소문자 → 앞뒤 공백 제거 → 연속 공백을 한 칸으로 정리**한다. 3.1절의 이름 샤드 정규화와 같다. |
+| `status` | `open`(수집 대기), `resolved`(연결 해결), `ambiguous`(동명이인 등으로 후보 판단 필요), `rejected`(수집 대상이 아님) 중 하나. 초기값은 `open`. |
+| `reason` | `not_found`(원장에 없음), `ambiguous`(같은 이름의 후보가 여러 개), `stale`(원장 또는 연결 정보 만료), `invalid`(유효하지 않은 참조) 중 하나. |
+| `candidates` | `status` 또는 `reason`이 `ambiguous`이면 **필수 배열**. 각 후보는 `id`(필수), `name`·`description`(선택)을 가진 객체를 권장한다. 첫 후보로 자동 연결하지 않는다. |
+| `ext` | 서비스별 추가 정보를 담는 객체. 정의되지 않은 추가 필드는 모두 이 객체 안에만 기록한다. |
+
+허용되는 항목 최상위 필드는 기존 필수 필드 `name`, `entity_kind`, `owner`, `source_service`, `context_url`, `count`, `first_seen`, `last_seen`, 기존 선택 필드 `context_snippet`, `raw_id`, 그리고 위 확장 필드 `id`, `status`, `reason`, `candidates`, `ext`뿐이다. 이전에 선택 필드로 정의했던 `candidates_count` 등 그 밖의 값은 `ext`로 옮긴다.
+
+모호한 항목 예시:
+```json
+{
+  "id": "07d144b8b75d",
+  "name": "김철수",
+  "entity_kind": "person",
+  "owner": "people",
+  "source_service": "news",
+  "context_url": "https://pyw31337.github.io/news/",
+  "count": 2,
+  "status": "ambiguous",
+  "reason": "ambiguous",
+  "candidates": [
+    {
+      "id": "wd-Q111",
+      "name": "김철수",
+      "description": "정치인"
+    },
+    {
+      "id": "wd-Q222",
+      "name": "김철수",
+      "description": "작곡가"
+    }
+  ],
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "ext": {}
+}
+```
+
+**기존 큐와의 하위 호환:** 렛츠 허브의 `scripts/gap_queue.py`는 새 규격을 따르지 않는 기존 항목을 만나도 작업을 실패시키지 않는다. GitHub Actions 경고(`::warning::`)를 남기고 다음처럼 보정하며, 서비스별 부적합 항목 수와 위반 유형을 `lets/data/gap-queue/summary.json`의 `validation` 및 `sources.<service>.validation`에 기록한다.
+
+- 기존 최상위 `queue` 배열과 항목의 `query`, `kind` 별칭도 계속 읽는다.
+- `id`가 없거나 계산값과 다르면 표준 `id`를 계산한다. 기존 잘못된 `id`는 `ext.legacy_id`에 보존한다.
+- 사유가 없거나 허용값이 아니면 `not_found`(상태가 `ambiguous`이면 `ambiguous`)로 보정한다. 예: 기존 `owner_shard_unavailable` → `not_found`. 원래 사유는 `ext.legacy_reason`에 보존한다.
+- 상태가 없거나 허용값이 아니면 사유가 `ambiguous`일 때 `ambiguous`, 그 외에는 `open`으로 보정한다.
+- 모호한 항목에 `candidates` 배열이 없으면 경고 후 빈 배열을 넣는다.
+- 정의되지 않은 추가 필드는 `ext`로 옮긴다. 이름이 겹치면 `_legacy` 접미사를 붙여 두 값을 모두 보존한다.
+- 이름이나 소유 서비스를 알 수 없는 항목만 집계에서 제외하고 `skipped`에 집계한다.
+- `resolved`와 `rejected` 항목은 소유 서비스의 미해결 `items`와 미해결 지표에서 제외하고, 소유자별 파일의 `closed_items`에 보존한다.
+- 허브가 여러 서비스의 같은 참조를 병합한 `lets/data/gap-queue/by-owner/<owner>.json`은 기존 병합 필드(`source_services`, `context_urls`)를 유지한다. 병합 항목의 대표 `id`는 출처 서비스 이름순으로 첫 번째 원본 항목의 `id`이며, 각 원본 항목의 `id`·상태·사유·추가 정보는 `ext.source_items`에 남는다. 후보는 중복 없이 합친다.
+- GitHub Pages에 큐 파일이 없으면(404) 해당 공개 저장소 `main` 브랜치의 `data/missing-queue.json`을 읽는다. 둘 다 없으면 기존처럼 0건으로 처리한다.
 
 ### 5.2 일일 품질 지표 (자가 향상 측정)
 `lets/data/data_ledger/latest.json`에 엣지별 4개 핵심 지표를 매일 누적 기록한다:

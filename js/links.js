@@ -1,7 +1,7 @@
 /* 서비스 연결 현황 — lets/data/data_ledger/latest.json 을 페이지를 열 때 읽어 표시합니다. */
 (() => {
   // design-guard: allow hub-link: 화면 링크가 아니라 허브 집계 데이터(latest.json)를 읽어 오는 주소
-  const SRC = 'https://pyw31337.github.io/lets/data/data_ledger/latest.json';
+  const SRC = 'https://pyw31337.github.io/lets-sdk/data/data_ledger/latest.json';
   const TIMEOUT = 12000;
   const panel = document.getElementById('links-panel');
   if (!panel) return;

@@ -4,7 +4,7 @@
   "status": "proposed_contract",
   "base_url": "https://pyw31337.github.io/",
   "upstream_ssot": "https://github.com/pyw31337/lets/blob/main/config/entity_registry.json",
-  "sdk_url": "https://pyw31337.github.io/lets/sdk/lets-entity.js",
+  "sdk_url": "https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js",
   "d1_policy": {
     "daily_read_limit": 5000000,
     "cross_service_d1_reads_allowed": false,
@@ -15,8 +15,8 @@
   },
   "gap_loop": {
     "consumer_queue_path": "data/missing-queue.json",
-    "hub_aggregated_by_owner": "https://pyw31337.github.io/lets/data/gap-queue/by-owner/{owner}.json",
-    "hub_metrics_path": "https://pyw31337.github.io/lets/data/data_ledger/latest.json",
+    "hub_aggregated_by_owner": "https://pyw31337.github.io/lets-sdk/data/gap-queue/by-owner/{owner}.json",
+    "hub_metrics_path": "https://pyw31337.github.io/lets-sdk/data/data_ledger/latest.json",
     "record_schema": {
       "required": [
         "id",

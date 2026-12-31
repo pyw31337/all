@@ -85,7 +85,12 @@
 
 기본 이름 정규화는 다음 순서로 수행한다: **NFKC → 소문자(lowercase) → 앞뒤 공백 제거(trim) → 연속 공백을 일반 공백 한 칸으로 정리(collapse whitespace)**. 이름 샤드, 누락 큐 병합, 누락 큐 `id` 계산에 모두 사용한다. `calendar/scripts/missing-queue.mjs`와 `lets/scripts/gap_queue.py`는 같은 규칙을 사용하며, 공백 문자 집합도 JavaScript와 맞춘다(U+FEFF는 공백으로 처리하고 U+0085는 공백으로 처리하지 않는다).
 
-`metro_station`은 기본 정규화 후 끝의 `역` 한 글자를 제거하고 남은 끝 공백을 제거한다. 예: `강남역`과 `강남`은 모두 `강남`. 이름 전체가 `역` 한 글자이면 빈 이름을 만들지 않도록 유지한다. 화면에는 원래 이름을 표시할 수 있다.
+`metro_station`은 기본 정규화 후 **지하철 원장의 공식 이름(`label`, `source_id`)과 정확히 일치하는 역을 먼저** 찾는다. 정확히 일치하는 역이 있으면 그 역만 사용하고, 없을 때만 끝의 `역` 한 글자와 남은 끝 공백을 제거해 다시 찾는다. 다른 역의 별칭이 같은 샤드 키에 함께 기록되어 있어도 공식 이름의 정확 일치를 우선한다.
+
+- `서울` → 공식 이름이 `서울`인 역, `서울역` → 공식 이름이 `서울역`인 역. 두 역은 서로 다른 ID이며 큐에서도 병합하지 않는다.
+- `강남역` → 공식 이름 `강남역`이 없으므로 `강남`으로 찾는다.
+- 이름 전체가 `역` 한 글자이면 유지한다. 화면에는 원래 이름을 표시할 수 있다.
+- 허브는 `metro/ledger/geo/metro_station.json`을 사용하고, 읽을 수 없으면 이름 샤드를 사용한다. 지하철 원장을 전혀 읽을 수 없으면 서로 다른 역을 합치지 않도록 기본 정규화 이름을 유지한다.
 
 | 렛츠메트로 항목 | 규격 |
 |---|---|
@@ -94,6 +99,50 @@
 | 이름 샤드 | `metro/ledger/name-shards/station/{hh}.json` (`metro/ledger/index.json`의 `shard_template`), 대체 경로 `metro/ledger/name-shards/metro_station/{hh}.json` |
 | 상세 URL | `metro/?station={id}` |
 | 좌표 | `metro/ledger/geo/metro_station.json` (WGS84 `lat`, `lng`) |
+
+#### 3.1.2 서비스 간 브리지 스키마 (`lets.ledger_bridge.v1`)
+
+서로 다른 서비스 원장에 존재하는 동일 인물·작가를 연결하는 공식 정적 파일 규격은 **`lets.ledger_bridge.v1`**이다. 렛츠아트는 `art/ledger/people-bridge.json`에 발행하고, `art/ledger/index.json`의 `bridges.people.path`에 위치를 기록한다.
+
+```json
+{
+  "schema": "lets.ledger_bridge.v1",
+  "owner": "art",
+  "target": "people",
+  "updated_at": "2026-12-31T11:10:23+09:00",
+  "by_people_id": {
+    "wd-Q117133947": [
+      {
+        "id": "a-0f7679ef4c",
+        "label": "허건",
+        "url": "art/collection.html?type=artist&id=a-0f7679ef4c",
+        "count": 2
+      }
+    ]
+  },
+  "by_artist_id": {
+    "a-0f7679ef4c": {
+      "people_id": "wd-Q117133947",
+      "people_url": "people/person.html?id=wd-Q117133947",
+      "via": "artist_qid"
+    }
+  }
+}
+```
+
+| 필드 | 규칙 |
+|---|---|
+| `schema` | 필수. `lets.ledger_bridge.v1` |
+| `owner`, `target` | 필수. 브리지를 발행하는 서비스와 연결 대상 원장의 소유 서비스 |
+| `updated_at` | 필수. KST 오프셋을 포함한 ISO 8601 시각 |
+| `by_people_id` | 필수 객체. 렛츠피플 인물 ID → 작가 배열. 각 항목은 `id`(필수), `label`, `url`, `count`를 가진다. 작가가 여럿이면 작품 수(`count`)가 많은 순서로 정렬한다. |
+| `by_artist_id` | 필수 객체. 작가 ID → `people_id`(필수), `people_url`, `via`를 가진 객체. `via`는 연결 근거를 기록한다. |
+| 부가 정보 | `people_source`, `people_reachable`, `rule`, `counts` 등 생성 근거와 집계 정보를 담을 수 있다. |
+
+- 브리지에는 확정적으로 연결된 항목만 기록하고, 동명이인이나 QID 충돌은 임의로 연결하지 않는다.
+- `url`과 `people_url`은 `https://pyw31337.github.io/` 기준 상대 경로다.
+- 두 방향은 서로 일치해야 한다. `by_artist_id[a].people_id == p`이면 `by_people_id[p]`에 `id == a`인 항목이 있어야 하며, 반대도 같다.
+- 해당 ID가 없거나 브리지를 읽을 수 없으면 연결하지 않은 것으로 처리한다. 브리지는 참조만 저장하며 각 원장의 소유권을 바꾸지 않는다.
 
 ### 3.2 금지(Deprecated) 경로
 `lets/config/entity_registry.json` 실측 기준 다음 경로는 절대 생성하지 않는다:
@@ -168,7 +217,7 @@
 
 | 필드 | 규칙 |
 |---|---|
-| `id` | UTF-8 문자열 `service\|kind\|normalized name`의 SHA-1 소문자 16진수 앞 **12자리**. `service`는 참조를 기록한 소비 서비스(`source_service`), `kind`는 `entity_kind`와 같다. 이름 정규화는 **NFKC → 소문자 → 앞뒤 공백 제거 → 연속 공백을 한 칸으로 정리**하며, `metro_station`은 추가로 끝의 `역`을 제거한다. 3.1.1절과 같다. |
+| `id` | UTF-8 문자열 `service\|kind\|normalized name`의 SHA-1 소문자 16진수 앞 **12자리**. `service`는 참조를 기록한 소비 서비스(`source_service`), `kind`는 `entity_kind`와 같다. 이름 정규화는 **NFKC → 소문자 → 앞뒤 공백 제거 → 연속 공백을 한 칸으로 정리**하며, `metro_station`은 추가로 끝의 `역`을 제거한다. 3.1.1절의 정확 일치 우선 규칙을 적용한다. 생성기는 기본 정규화만 적용한 지하철역 이름으로 ID를 발행해도 되며, 허브가 원장에 따라 표준 ID로 맞춘다. |
 | `status` | `open`(수집 대기), `resolved`(연결 해결), `ambiguous`(동명이인 등으로 후보 판단 필요), `rejected`(수집 대상이 아님) 중 하나. 초기값은 `open`. |
 | `reason` | `not_found`(원장에 없음), `ambiguous`(같은 이름의 후보가 여러 개), `stale`(기존 참조 ID와 다른 ID를 가진 동일 정규화 이름의 대상이 정확히 1개), `invalid`(유효하지 않은 참조) 중 하나. |
 | `candidates` | `status` 또는 `reason`이 `ambiguous`이면 **필수 배열**. 각 후보는 `id`(필수), `name`·`description`(선택)을 가진 객체를 권장한다. 첫 후보로 자동 연결하지 않는다. |

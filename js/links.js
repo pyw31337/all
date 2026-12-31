@@ -38,8 +38,32 @@
     return g('year') + '. ' + g('month') + '. ' + g('day') + '. ' + g('hour') + ':' + g('minute');
   }
 
+  // lets/scripts/gap_queue.py 의 TRACKED_EDGES 와 같은 대응
+  const CROSS = {
+    'news_storyline↔people': ['news', 'people', 'P0'],
+    'insu_insurer↔asset_dart': ['insu', 'asset', 'P1'],
+    'culture_cast↔people': ['culture', 'people', 'P1'],
+    'culture_exhibition↔art_artist': ['culture', 'art', 'P1'],
+    'culture_classic↔music_composer': ['culture', 'music', 'P1'],
+    'culture_venue↔metro(800m)': ['culture', 'metro', 'P1'],
+    'camp↔cctv(5km)': ['camp', 'cctv', 'P1']
+  };
+
   function normalize(doc) {
-    const edges = Array.isArray(doc && doc.edge_metrics) ? doc.edge_metrics.filter((e) => e && (e.from || e.to)) : [];
+    let edges = Array.isArray(doc && doc.edge_metrics) ? doc.edge_metrics.filter((e) => e && typeof e === 'object' && (e.from || e.to)) : [];
+    // 원장 갱신 직후 edge_metrics가 없으면 같은 파일의 cross_links로 계산합니다.
+    if (!edges.length && doc && doc.cross_links && typeof doc.cross_links === 'object' && !Array.isArray(doc.cross_links)) {
+      edges = Object.keys(CROSS).flatMap((key) => {
+        const c = doc.cross_links[key];
+        if (!c || typeof c !== 'object' || Array.isArray(c)) return [];
+        const [from, to, priority] = CROSS[key];
+        const linked = isNum(c['연결']) ? c['연결'] : null;
+        const target = isNum(c['대상']) ? c['대상'] : null;
+        return [{ from, to, priority, linked_count: linked, target_count: target,
+          link_coverage_pct: linked !== null && target !== null && target > 0 ? Math.round(linked / target * 1000) / 10 : null,
+          unresolved_count: null }];
+      });
+    }
     return edges.map((e) => ({
       from: e.from, to: e.to, priority: e.priority || '',
       fromName: nameOf(e.from, e.label, 0), toName: nameOf(e.to, e.label, 1),
@@ -137,11 +161,17 @@
   function render(doc) {
     const edges = normalize(doc);
     if (!edges.length) {
-      setState('empty', '');
+      lastEdges = [];
+      setState('empty', '아직 집계된 연결 관계가 없습니다.');
       $('links-body').hidden = false;
       $('links-rate').textContent = '—';
-      $('links-unresolved').textContent = '—';
+      const emptyTotals = doc.gap_queue_summary && doc.gap_queue_summary.totals;
+      const hasUn = emptyTotals && isNum(emptyTotals.unresolved_unique);
+      $('links-unresolved').textContent = hasUn ? fmt(emptyTotals.unresolved_unique) + '건' : '—';
       $('links-edges').textContent = '—';
+      $('links-rate-note').textContent = '';
+      $('links-unresolved-note').textContent = hasUn ? '연결하지 못한 기록을 중복 없이 센 값' : '미해결 집계가 아직 없습니다.';
+      $('links-edges-note').textContent = '';
       $('links-rows').innerHTML = '<tr><td colspan="4" class="links__muted">아직 집계된 연결 관계가 없습니다.</td></tr>';
       $('links-cards').innerHTML = '<li class="links__muted">아직 집계된 연결 관계가 없습니다.</li>';
       $('links-graph').innerHTML = '';

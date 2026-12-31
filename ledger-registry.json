@@ -38,7 +38,7 @@
         "ext"
       ],
       "schema": "lets.missing_queue.v1",
-      "id_rule": "sha1(UTF-8 \"service|kind|normalized name\") first 12 lowercase hex chars; normalized name = NFKC -> lowercase -> trim -> collapse whitespace; metro_station additionally strips one trailing 역",
+      "id_rule": "sha1(UTF-8 \"service|kind|normalized name\") first 12 lowercase hex chars; normalized name = NFKC -> lowercase -> trim -> collapse whitespace",
       "status_enum": [
         "open",
         "resolved",
@@ -57,7 +57,7 @@
       "additional_fields_container": "ext",
       "legacy_policy": "warn_and_normalize",
       "kind_normalization": {
-        "metro_station": "NFKC -> lowercase -> trim -> collapse whitespace -> remove one trailing 역"
+        "metro_station": "NFKC -> lowercase -> trim -> collapse whitespace; use exact canonical metro label/source_id first; only if no exact match, remove one trailing 역"
       },
       "stale_rule": "exactly one owner ledger target with the same normalized name and an ID different from raw_id",
       "ambiguous_rule": "two or more distinct owner ledger targets with the same normalized name; record all in candidates",
@@ -352,12 +352,12 @@
     "person": {
       "owner": "people",
       "label": "인물",
-      "id_pattern": "^wd-Q[1-9]\\d*$",
+      "id_pattern": "^(?:wd-Q[1-9]\\d*|p-[0-9a-f]{12}|elite-[0-9a-f]{12}|hr-[A-Za-z0-9]+|na-[A-Za-z0-9]+|dart-[A-Za-z0-9]+|med_[0-9]+)$",
       "landing_url": "people/person.html?id={id}",
       "fallback_url": "people/people.html?q={name}",
       "ledger_index_url": "people/ledger/index.json",
       "name_shard_url": "people/data/search/exact/{shard}.json",
-      "status": "live_in_v1",
+      "status": "published",
       "official_sources": [
         "Wikidata",
         "Wikipedia",
@@ -376,7 +376,7 @@
       "fallback_url": "people/orgs.html?q={name}",
       "ledger_index_url": "people/ledger/index.json",
       "name_shard_url": "people/ledger/name-shards/org/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "DART 기업개황",
         "Wikidata",
@@ -391,7 +391,7 @@
       "fallback_url": "people/crime.html",
       "ledger_index_url": "people/ledger/index.json",
       "name_shard_url": "people/ledger/name-shards/case/{shard}.json",
-      "status": "live_in_v1",
+      "status": "published",
       "official_sources": [
         "렛츠로 판례 연계",
         "위키백과 사건"
@@ -405,7 +405,7 @@
       "fallback_url": "law/statutes.html",
       "ledger_index_url": "law/ledger/index.json",
       "name_shard_url": "law/ledger/name-shards/statute/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "국가법령정보센터(law.go.kr)"
       ]
@@ -418,7 +418,7 @@
       "fallback_url": "law/cases.html?q={name}",
       "ledger_index_url": "law/ledger/index.json",
       "name_shard_url": "law/ledger/name-shards/precedent/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "법제처 국가법령정보센터",
         "대법원",
@@ -433,7 +433,7 @@
       "fallback_url": "law/bills.html?q={name}",
       "ledger_index_url": "law/ledger/index.json",
       "name_shard_url": "law/ledger/name-shards/bill/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "열린국회정보 의안정보시스템"
       ]
@@ -446,7 +446,7 @@
       "fallback_url": "insu/",
       "ledger_index_url": "insu/ledger/index.json",
       "name_shard_url": "insu/ledger/name-shards/product/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "생명보험협회",
         "손해보험협회",
@@ -461,7 +461,7 @@
       "fallback_url": "insu/market.html",
       "ledger_index_url": "insu/ledger/index.json",
       "name_shard_url": "insu/ledger/name-shards/insurer/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "금융감독원",
         "생·손보협회"
@@ -475,7 +475,7 @@
       "fallback_url": "insu/situations.html",
       "ledger_index_url": "insu/ledger/index.json",
       "name_shard_url": "insu/ledger/name-shards/scene/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "금융감독원 분쟁조정사례",
         "보험약관 표준해석"
@@ -544,7 +544,7 @@
       "fallback_url": "art/",
       "ledger_index_url": "art/ledger/index.json",
       "name_shard_url": "art/ledger/name-shards/artwork/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "Wikidata",
         "Met Museum",
@@ -561,10 +561,11 @@
       "fallback_url": "art/collection.html?type=artist",
       "ledger_index_url": "art/ledger/index.json",
       "name_shard_url": "art/ledger/name-shards/artist/{shard}.json",
-      "status": "needs_people_qid_bridge",
+      "status": "published",
       "official_sources": [
         "Wikidata QID 매핑(people 원장 연계)"
-      ]
+      ],
+      "bridge_url": "art/ledger/people-bridge.json"
     },
     "art_museum": {
       "owner": "art",
@@ -603,7 +604,7 @@
       "fallback_url": "asset/",
       "ledger_index_url": "asset/ledger/index.json",
       "name_shard_url": "asset/ledger/name-shards/stock/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "KRX",
         "DART",
@@ -619,7 +620,7 @@
       "fallback_url": "asset/#/realty",
       "ledger_index_url": "asset/ledger/index.json",
       "name_shard_url": "asset/ledger/name-shards/apt/{shard}.json",
-      "status": "needs_name_shard",
+      "status": "published",
       "official_sources": [
         "국토교통부 실거래가 API",
         "한국부동산원"
@@ -647,8 +648,8 @@
       "landing_url": "cctv/?cctv={id}",
       "fallback_url": "cctv/",
       "ledger_index_url": "cctv/ledger/index.json",
-      "name_shard_url": null,
-      "status": "live_in_v1",
+      "name_shard_url": "cctv/ledger/name-shards/cctv_camera/{shard}.json",
+      "status": "published",
       "official_sources": [
         "ITS/NTIC",
         "UTIC",
@@ -682,7 +683,7 @@
       "fallback_url": "cart/catalog/?q={name}",
       "ledger_index_url": "cart/ledger/index.json",
       "name_shard_url": "cart/ledger/name-shards/product/{shard}.json",
-      "status": "proposed_new_v2",
+      "status": "pending_publication",
       "official_sources": [
         "사용자 구매기록",
         "핫딜·가격비교 피드"
@@ -709,7 +710,7 @@
       "fallback_url": "meat/",
       "ledger_index_url": "meat/ledger/index.json",
       "name_shard_url": "meat/ledger/name-shards/item/{shard}.json",
-      "status": "proposed_new_v2",
+      "status": "published",
       "official_sources": [
         "KAMIS 농축산물 유통정보",
         "메가마트 시세"
@@ -723,7 +724,7 @@
       "fallback_url": "hair/",
       "ledger_index_url": "hair/ledger/index.json",
       "name_shard_url": "hair/ledger/name-shards/salon/{shard}.json",
-      "status": "proposed_new_v2",
+      "status": "published",
       "official_sources": [
         "행정안전부 지방행정인허가 데이터"
       ]
@@ -1021,5 +1022,47 @@
       ],
       "goal": "구매·시세·가족 OS·포트폴리오 연계 완성 및 중복 수집 파이프라인 정리"
     }
-  ]
+  ],
+  "bridges": {
+    "schema": "lets.ledger_bridge.v1",
+    "required": [
+      "schema",
+      "owner",
+      "target",
+      "updated_at",
+      "by_people_id",
+      "by_artist_id"
+    ],
+    "by_people_id": {
+      "type": "object",
+      "value": "array of objects",
+      "required_item_fields": [
+        "id"
+      ],
+      "optional_item_fields": [
+        "label",
+        "url",
+        "count"
+      ]
+    },
+    "by_artist_id": {
+      "type": "object",
+      "value": "object",
+      "required_item_fields": [
+        "people_id"
+      ],
+      "optional_item_fields": [
+        "people_url",
+        "via"
+      ]
+    },
+    "bidirectional": true,
+    "published": [
+      {
+        "owner": "art",
+        "target": "people",
+        "url": "art/ledger/people-bridge.json"
+      }
+    ]
+  }
 }

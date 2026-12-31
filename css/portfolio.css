@@ -971,7 +971,7 @@ body.doc-mode .nav__resume:hover{transform:none;box-shadow:0 8px 20px -8px var(-
 .links__why .links__why-lead{color:var(--ink);font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.5;letter-spacing:-.02em;margin-bottom:var(--lds-sp-4, 16px)}
 .links__panel{padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:var(--lds-r-xl, 24px);background:var(--card);word-break:keep-all}
 .links__status{margin:0;color:var(--ink2);font-size:var(--lds-fs-body, 15px)}
-.links__panel[data-state=ready] .links__status,.links__panel[data-state=error] .links__status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.links__panel[data-state=ready] .links__status,.links__panel[data-state=empty] .links__status,.links__panel[data-state=error] .links__status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .links__loading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .links__loading span{display:block;height:96px;border-radius:var(--lds-r-lg, 16px);background:linear-gradient(90deg,var(--bg2) 0%,color-mix(in srgb,var(--ink) 6%,var(--bg2)) 50%,var(--bg2) 100%);background-size:200% 100%;animation:linksShimmer 1.4s linear infinite}
 .links__panel:not([data-state=loading]) .links__loading{display:none}
@@ -987,6 +987,7 @@ body.doc-mode .nav__resume:hover{transform:none;box-shadow:0 8px 20px -8px var(-
 .links__kpi b{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
 .links__kpi small{margin-top:6px;font-size:var(--lds-fs-sm, 13px);line-height:1.55;color:var(--ink2)}
 .links__graph{margin:0 0 clamp(24px,3vw,40px)}
+.links__panel[data-state=empty] .links__graph{display:none}
 .links__stage{position:relative;width:calc(100% - 56px);max-width:760px;margin:0 auto}
 .links__stage svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .links__edge{fill:none;stroke:var(--brand);stroke-width:1.6;opacity:.75}
